@@ -1,0 +1,64 @@
+name: Bug in a copied component
+description: >-
+  Report a bug you found in a component you copied into your project via
+  `ravan-ui add` or by hand. This is the main feedback signal for a
+  copy-into-project registry — once code is in your repo, we have no other
+  way to know it broke.
+title: "[component] short description"
+labels: ["registry-bug"]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component
+      description: Exact name as it appears in registry.json (e.g. "select", "sidebar").
+      placeholder: select
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Registry version / commit
+      description: >-
+        The commit SHA or release tag the component was copied from, if you
+        know it. Run `ravan-ui diff <component>` in your project — if it
+        reports differences, paste them below instead of guessing.
+      placeholder: e.g. a commit SHA, or "unknown — added a few months ago"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: modified
+    attributes:
+      label: Did you modify this component after copying it?
+      options:
+        - "No, this is the unmodified copy"
+        - "Yes, I edited it (paste a diff below)"
+        - "Not sure"
+    validations:
+      required: true
+
+  - type: textarea
+    id: diff
+    attributes:
+      label: Local diff (if modified)
+      description: Paste the output of `ravan-ui diff <component>` here if applicable.
+      render: diff
+    validations:
+      required: false
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: What happened, and how to reproduce it
+      description: Include the dir (ltr/rtl), theme (light/dark), and browser if relevant.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true

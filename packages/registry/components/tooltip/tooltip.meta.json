@@ -1,0 +1,27 @@
+{
+  "name": "tooltip",
+  "description": "A hover/focus popover for short supplementary text, built on Radix UI Tooltip. Requires one TooltipProvider near the app root (or per-subtree). TooltipContent auto-picks its physical side (top/right/bottom/left) from available viewport space via Radix — that placement is intentionally not mirrored by text direction, only the arrow fill and slide-in direction follow whichever side Radix actually chose.",
+  "a11y": [
+    "Radix Tooltip shows on both hover and keyboard focus of the trigger, and dismisses on Escape — do not wrap the trigger in a non-focusable element.",
+    "Content is associated to the trigger via aria-describedby automatically; keep the content to short plain text, not interactive elements.",
+    "TooltipProvider's default delayDuration (700ms) can be tuned per-provider; avoid setting it to 0 globally, instant tooltips are disorienting for screen magnifier users.",
+    "TooltipTrigger/TooltipContent pairing relies on Radix's own context, not manual ARIA wiring — restructuring which element is the direct trigger requires re-testing hover, keyboard-focus-triggered display, and Escape dismissal."
+  ],
+  "i18nKeys": [],
+  "props": [
+    {
+      "name": "sideOffset",
+      "type": "number",
+      "default": "6",
+      "description": "Pixel gap between trigger and content (on TooltipContent)."
+    }
+  ],
+  "usage": [
+    {
+      "title": "Basic",
+      "code": "<TooltipProvider>\n  <Tooltip>\n    <TooltipTrigger asChild>\n      <Button variant=\"ghost\" size=\"icon\">?</Button>\n    </TooltipTrigger>\n    <TooltipContent>{t(\"tooltip.help\")}</TooltipContent>\n  </Tooltip>\n</TooltipProvider>"
+    }
+  ],
+  "tailwindExtend": {},
+  "clientBoundary": "No \"use client\" directive in this file — @radix-ui/react-tooltip already declares it internally, so the client boundary is established there. Safe to import from a Server Component."
+}

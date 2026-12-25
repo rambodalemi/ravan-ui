@@ -1,0 +1,171 @@
+{
+  "nav": {
+    "home": "Home",
+    "docs": "Docs",
+    "github": "GitHub"
+  },
+  "home": {
+    "kicker": "Open-source component system",
+    "title": "Ravan UI",
+    "subtitle": "A React component system with first-class RTL and Persian support, AI-native metadata for coding agents, and a confident navy-and-teal visual identity — not another neutral default.",
+    "cta": "Read the docs",
+    "pillars": {
+      "rtl": {
+        "title": "RTL from the ground up",
+        "body": "Every component uses logical CSS properties, so flipping dir=\"rtl\" mirrors the whole system correctly with zero per-component overrides."
+      },
+      "ai": {
+        "title": "AI-native metadata",
+        "body": "Every component ships a structured JSON file with usage examples, a11y notes, and i18n keys that coding agents can read directly."
+      },
+      "identity": {
+        "title": "An authored look",
+        "body": "Navy, deep teal, and a bright cyan accent, sharp corners, and one signature motion curve — recognizable at a glance, not a neutral default."
+      }
+    }
+  },
+  "components": {
+    "title": "Components",
+    "subtitle": "Core primitives, each with full RTL support, Radix-based accessibility, and machine-readable metadata.",
+    "install": "Installation",
+    "installCliTitle": "CLI",
+    "installCliBody": "Add the component with the ravan-ui CLI.",
+    "installManualTitle": "Manual",
+    "installManualDepsBody": "Install the dependencies:",
+    "installManualCopyBody": "Copy the source into src/components/ui:",
+    "usage": "Usage",
+    "a11y": "Accessibility notes",
+    "i18n": "i18n keys",
+    "clientBoundary": "Client boundary",
+    "underlyingLibrary": "Wraps"
+  },
+  "docs": {
+    "nav": {
+      "gettingStarted": "Getting Started",
+      "introduction": "Introduction",
+      "installation": "Installation",
+      "guides": "Guides",
+      "rtl": "RTL & Internationalization",
+      "theming": "Theming",
+      "cli": "CLI",
+      "components": "Components"
+    },
+    "introduction": {
+      "title": "Introduction",
+      "lead": "Ravan UI is a component system you own: source lands directly in your repository, not behind an npm black box.",
+      "whatTitle": "What is Ravan UI?",
+      "whatBody": "Ravan UI is a set of accessible, RTL-first React components built on Radix UI primitives and Tailwind CSS. The CLI copies component source straight into your project, so you can read, modify, and version it like any other code you write.",
+      "pillarsTitle": "Three differentiators",
+      "pillarRtl": "RTL from the ground up — every component uses logical CSS properties (ms-/me-/text-start), so flipping dir=\"rtl\" mirrors the whole system correctly.",
+      "pillarAi": "AI-native metadata — every component ships a structured JSON file with usage examples, accessibility notes, and i18n keys that coding agents can read directly.",
+      "pillarIdentity": "An authored visual identity — navy, deep teal, and a bright cyan accent, sharp corners, and one signature motion curve, not a neutral default.",
+      "pillarUpgrade": "An actual upgrade path — after you edit a copied component, ravan-ui diff --patch still gets you upstream fixes as a real, selectively-mergeable patch, not just a side-by-side view."
+    },
+    "installation": {
+      "title": "Installation",
+      "lead": "Ravan UI ships as source you copy into your project with the ravan-ui CLI, not as an installable npm package of pre-built components.",
+      "requirementsTitle": "Requirements",
+      "requirementNode": "Node.js 18 or later",
+      "requirementTailwind": "Tailwind CSS 3.4 or later (for the size-* utilities and tailwindcss-animate)",
+      "requirementAlias": "A React/Next.js project with a \"@/*\" path alias pointing at your src directory",
+      "initTitle": "1. Initialize your project",
+      "initBody": "Run init once per project to wire up the design tokens, Tailwind config, and the cn() utility.",
+      "initWhatBody": "This creates:",
+      "initWhatConfig": "ravan-ui.json — your component paths and registry URL",
+      "initWhatTailwind": "tailwind.config.ts — extends the Ravan UI preset",
+      "initWhatCss": "A global stylesheet importing the token CSS",
+      "initWhatUtils": "src/lib/utils.ts — the cn() class-merging helper",
+      "initWhatDeps": "@ravan-ui/tokens, tailwindcss, clsx, and tailwind-merge as dependencies",
+      "addTitle": "2. Add components",
+      "addBody": "Add one or more components by name. Each component's own npm dependencies (Radix primitives, class-variance-authority, etc.) are installed automatically.",
+      "addWhatBody": "Component source lands in src/components/ui — it's your code from that point on."
+    },
+    "rtl": {
+      "title": "RTL & Internationalization",
+      "lead": "Every component mirrors correctly under dir=\"rtl\" with zero per-component overrides.",
+      "logicalTitle": "Logical properties, not left/right",
+      "logicalBody": "Every component uses Tailwind's logical CSS properties — ms-/me- for margin, ps-/pe- for padding, text-start/text-end for alignment — instead of physical left/right. These flip automatically with the dir attribute.",
+      "fontTitle": "Locale-aware fonts",
+      "fontBody": "The token layer defines a --font-fa stack (Yekan Bakh, Vazirmatn, and system fallbacks). Under dir=\"rtl\" or lang=\"fa\", every semantic font role — sans, display, and mono — resolves through it, so Persian text never silently falls back to an unstyled system font.",
+      "transformsTitle": "Watch out for transforms",
+      "transformsBody": "CSS transforms like translate-x are physical, not logical — logical positioning alone won't flip them. Dialog's centering transform needs an explicit rtl: override to stay centered under dir=\"rtl\".",
+      "nextIntlTitle": "Wiring dir from your locale",
+      "nextIntlBody": "In the docs app, the root layout derives dir from the active locale and sets it on the <html> element alongside next-intl's routing."
+    },
+    "theming": {
+      "title": "Theming",
+      "lead": "Every color, radius, and motion value is a CSS custom property — themeable without touching component source.",
+      "tokensTitle": "Design tokens",
+      "tokensBody": "Colors are raw HSL triplets so Tailwind can apply alpha via hsl(var(--x) / <alpha-value>). Radius and motion are plain CSS values.",
+      "darkModeTitle": "Light and dark themes",
+      "darkModeBody": "Dark mode is a class strategy: adding \"dark\" to the <html> element swaps every token to its dark-mode value, defined once in tokens.css.",
+      "motionTitle": "The signature motion system",
+      "motionBody": "One deceleration curve (ease-signature) and one anticipate-snap curve (ease-signature-in), paired with a three-step duration scale (fast/base/slow), applied consistently across every interactive component.",
+      "overrideTitle": "Overriding tokens",
+      "overrideBody": "Redefine any CSS custom property after the token import to retheme the whole system — no component edits required."
+    },
+    "cli": {
+      "title": "CLI",
+      "lead": "ravan-ui has four commands: init, add, list, and diff.",
+      "initBody": "Sets up ravan-ui.json, your Tailwind config, global CSS, and the cn() utility in the current project.",
+      "addBody": "Copies one or more components (and their registry dependencies) into your project, merging Tailwind keyframes/animations and installing npm dependencies.",
+      "listBody": "Lists every component available in the registry, with a one-line description.",
+      "diffBody": "Compares your local, possibly-modified copy of a component against the upstream registry version and prints a line-level diff. This is Ravan's answer to the copy-into-project problem every shadcn-style system has: once you edit a component, you normally never hear about upstream fixes again. diff is how you check.",
+      "diffPatchBody": "Add --patch to also write a real, git-apply-able patch per changed file (local -> upstream), not just a read-only view:",
+      "diffApplyBody": "Review the patch, then apply it. git matches each hunk by its surrounding context, so this is a genuine selective merge, not all-or-nothing:"
+    }
+  },
+  "demo": {
+    "button": {
+      "default": "Save changes",
+      "secondary": "Secondary",
+      "outline": "Outline",
+      "ghost": "Ghost",
+      "destructive": "Delete"
+    },
+    "input": {
+      "label": "Email",
+      "placeholder": "you@example.com"
+    },
+    "select": {
+      "placeholder": "Select a density",
+      "compact": "Compact",
+      "comfortable": "Comfortable",
+      "spacious": "Spacious"
+    },
+    "dialog": {
+      "trigger": "Open dialog",
+      "title": "Delete this item?",
+      "description": "This action cannot be undone. The item will be permanently removed.",
+      "cancel": "Cancel",
+      "confirm": "Delete"
+    },
+    "tooltip": {
+      "trigger": "Hover me",
+      "label": "Add to favorites"
+    },
+    "card": {
+      "title": "Team members",
+      "description": "Invite people to collaborate on this project.",
+      "body": "3 members active this week.",
+      "action": "Invite"
+    },
+    "tabs": {
+      "account": "Account",
+      "accountBody": "Update your account details and public profile.",
+      "password": "Password",
+      "passwordBody": "Change your password and manage two-factor authentication."
+    },
+    "toast": {
+      "trigger": "Show toast",
+      "title": "Changes saved",
+      "description": "Your changes have been saved successfully."
+    },
+    "sidebar": {
+      "groupLabel": "Navigation",
+      "itemOne": "Overview",
+      "itemTwo": "Settings",
+      "content": "Main content area"
+    }
+  }
+}

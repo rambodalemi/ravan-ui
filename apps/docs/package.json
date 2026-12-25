@@ -1,0 +1,35 @@
+{
+  "name": "@ravan-ui/docs",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@ravan-ui/registry": "workspace:*",
+    "@ravan-ui/tokens": "workspace:*",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.451.0",
+    "next": "^16.3.5",
+    "next-intl": "^4.14.5",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "tailwind-merge": "^2.5.3"
+  },
+  "devDependencies": {
+    "@ravan-ui/config": "workspace:*",
+    "@types/node": "^22.7.4",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.3.5",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.13",
+    "typescript": "^5.6.2"
+  }
+}

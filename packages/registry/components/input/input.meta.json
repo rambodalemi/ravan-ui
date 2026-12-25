@@ -1,0 +1,28 @@
+{
+  "name": "input",
+  "description": "A styled native <input> covering text, email, password, number, file, etc. Text alignment uses text-start so it follows the ambient dir attribute automatically; no RTL-specific overrides are needed. Focus and border-color transitions use the Ravan UI signature easing.",
+  "a11y": [
+    "This is a bare input with no attached <label> — always pair it with a <label htmlFor> or aria-label in usage; the component intentionally does not inject one so forms control their own label markup and i18n strings.",
+    "focus-visible:ring-2 provides a visible focus indicator independent of the browser default outline.",
+    "disabled uses the native disabled attribute plus cursor-not-allowed/opacity-50 styling.",
+    "This wraps a bare native <input> with no Radix layer — its keyboard/screen-reader behavior comes entirely from the browser. Avoid adding a role or aria-* overrides that fight the native semantics without testing with a real screen reader afterward."
+  ],
+  "i18nKeys": [
+    "input.placeholder (caller-supplied, not hardcoded in the component)"
+  ],
+  "props": [
+    {
+      "name": "type",
+      "type": "string",
+      "default": "text",
+      "description": "Any native input type, e.g. text, email, password, number, file."
+    }
+  ],
+  "usage": [
+    {
+      "title": "Basic",
+      "code": "<div className=\"grid gap-1.5\">\n  <label htmlFor=\"email\">{t(\"form.emailLabel\")}</label>\n  <Input id=\"email\" type=\"email\" placeholder={t(\"form.emailPlaceholder\")} />\n</div>"
+    }
+  ],
+  "clientBoundary": "No \"use client\" needed here — a plain native <input> wrapper with no hooks or browser APIs."
+}

@@ -1,0 +1,26 @@
+{
+  "name": "tabs",
+  "description": "A tabbed panel layout built on Radix UI Tabs: Tabs, TabsList, TabsTrigger, TabsContent. Uses no physical left/right classes; TabsList lays out its triggers with gap-1 (a logical, direction-agnostic gap) so arrow-key navigation order and visual order stay in sync automatically when dir=\"rtl\" reverses the row.",
+  "a11y": [
+    "Radix Tabs manages role=tablist/tab/tabpanel, aria-selected, and roving tabindex; arrow keys move focus between triggers in visual order for the current direction.",
+    "TabsContent is focusable (tabIndex via Radix) with a visible focus ring so keyboard users can tell focus moved into the panel after activating a tab.",
+    "TabsList's roving tabindex depends on Radix tracking every TabsTrigger as a direct child — do not wrap individual triggers in extra elements between TabsList and TabsTrigger without re-testing arrow-key navigation afterward."
+  ],
+  "i18nKeys": [],
+  "props": [
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "horizontal",
+      "description": "Passed through to Tabs root; affects Radix's arrow-key handling."
+    }
+  ],
+  "usage": [
+    {
+      "title": "Basic",
+      "code": "<Tabs defaultValue=\"account\">\n  <TabsList>\n    <TabsTrigger value=\"account\">{t(\"tabs.account\")}</TabsTrigger>\n    <TabsTrigger value=\"password\">{t(\"tabs.password\")}</TabsTrigger>\n  </TabsList>\n  <TabsContent value=\"account\">{t(\"tabs.accountBody\")}</TabsContent>\n  <TabsContent value=\"password\">{t(\"tabs.passwordBody\")}</TabsContent>\n</Tabs>"
+    }
+  ],
+  "tailwindExtend": {},
+  "clientBoundary": "No \"use client\" directive in this file — @radix-ui/react-tabs already declares it internally, so the client boundary is established there. Safe to import from a Server Component."
+}

@@ -1,0 +1,23 @@
+{
+  "name": "dialog",
+  "description": "A modal dialog built on Radix UI Dialog: Dialog, DialogTrigger, DialogContent (renders its own Portal + Overlay), DialogHeader, DialogFooter, DialogTitle, DialogDescription, DialogClose. Content is centered with CSS logical inset (start-1/2) plus an rtl: transform override so the -50%/-50% centering transform is mirrored correctly under dir=\"rtl\" (transforms are physical and don't auto-flip with logical properties). The built-in close button sits at end-4 top-4, so it lands top-left in RTL and top-right in LTR automatically.",
+  "a11y": [
+    "Radix Dialog traps focus inside DialogContent while open, restores focus to the trigger on close, and closes on Escape.",
+    "DialogTitle is required for every dialog — Radix wires it to aria-labelledby automatically. Use DialogDescription (wired to aria-describedby) for supporting text, or pass aria-describedby={undefined} deliberately if there truly is none.",
+    "The overlay uses bg-foreground/40 for sufficient contrast behind content in both themes; do not drop it, it also captures outside-click-to-close.",
+    "The close button includes a visually-hidden \"Close\" label — replace it with a translated string via i18n rather than deleting it.",
+    "DialogContent's focus trap depends on Radix managing every focusable descendant inside it — do not render interactive controls for this dialog outside DialogContent (e.g. via a sibling portal), and re-test Tab-cycling, Escape, and focus-return after any structural change here."
+  ],
+  "i18nKeys": [
+    "dialog.close"
+  ],
+  "props": [],
+  "usage": [
+    {
+      "title": "Basic",
+      "code": "<Dialog>\n  <DialogTrigger asChild>\n    <Button variant=\"outline\">{t(\"dialog.trigger\")}</Button>\n  </DialogTrigger>\n  <DialogContent>\n    <DialogHeader>\n      <DialogTitle>{t(\"dialog.title\")}</DialogTitle>\n      <DialogDescription>{t(\"dialog.description\")}</DialogDescription>\n    </DialogHeader>\n    <DialogFooter>\n      <DialogClose asChild>\n        <Button variant=\"secondary\">{t(\"dialog.cancel\")}</Button>\n      </DialogClose>\n      <Button>{t(\"dialog.confirm\")}</Button>\n    </DialogFooter>\n  </DialogContent>\n</Dialog>"
+    }
+  ],
+  "tailwindExtend": {},
+  "clientBoundary": "No \"use client\" directive in this file — @radix-ui/react-dialog already declares it internally, so the client boundary is established there. Safe to import from a Server Component."
+}

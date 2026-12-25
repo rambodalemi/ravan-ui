@@ -1,0 +1,52 @@
+{
+  "name": "@ravan-ui/tokens",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/tailwind-preset.ts",
+  "types": "./src/tailwind-preset.ts",
+  "exports": {
+    "./css": "./src/tokens.css",
+    "./preset": "./src/tailwind-preset.ts",
+    "./src/tokens.css": "./src/tokens.css"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "peerDependencies": {
+    "tailwindcss": "^3.4.0"
+  },
+  "dependencies": {
+    "tailwindcss-animate": "^1.0.7"
+  },
+  "devDependencies": {
+    "@ravan-ui/config": "workspace:*",
+    "eslint": "^9.39.5",
+    "tailwindcss": "^3.4.13",
+    "typescript": "^5.6.2"
+  },
+  "description": "Design tokens and Tailwind CSS preset for Ravan UI.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rambodalemi/ravan-ui.git",
+    "directory": "packages/tokens"
+  },
+  "homepage": "https://github.com/rambodalemi/ravan-ui#readme",
+  "bugs": "https://github.com/rambodalemi/ravan-ui/issues",
+  "keywords": [
+    "react",
+    "rtl",
+    "persian",
+    "farsi",
+    "tailwindcss",
+    "components",
+    "ui"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

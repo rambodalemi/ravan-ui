@@ -1,0 +1,19 @@
+{
+  "name": "card",
+  "description": "A plain composable container (no Radix primitive, no built-in interactivity): Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter. Text alignment uses text-start throughout so headings and descriptions follow the ambient dir attribute with no per-locale overrides.",
+  "a11y": [
+    "Card renders a <div>, not a landmark or heading by itself — use CardTitle (an <h3>) inside a sensible heading hierarchy, or override the element via asChild-style composition if a different heading level is needed.",
+    "If a Card is made clickable (e.g. wrapping it in a link), ensure the whole interactive region has an accessible name and a visible focus style — Card itself does not add one, since not every Card is interactive.",
+    "Card has no Radix-managed structure to preserve — the only a11y-relevant decision is which heading level CardTitle renders as. Unlike the Radix-based components in this registry, changing that does not require re-testing keyboard or screen reader behavior."
+  ],
+  "i18nKeys": [],
+  "props": [],
+  "usage": [
+    {
+      "title": "Basic",
+      "code": "<Card>\n  <CardHeader>\n    <CardTitle>{t(\"card.title\")}</CardTitle>\n    <CardDescription>{t(\"card.description\")}</CardDescription>\n  </CardHeader>\n  <CardContent>{t(\"card.body\")}</CardContent>\n  <CardFooter>\n    <Button size=\"sm\">{t(\"card.action\")}</Button>\n  </CardFooter>\n</Card>"
+    }
+  ],
+  "tailwindExtend": {},
+  "clientBoundary": "No \"use client\" needed here — plain forwardRef <div>/<h3>/<p> elements, no hooks or browser APIs."
+}

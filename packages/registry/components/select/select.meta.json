@@ -1,0 +1,29 @@
+{
+  "name": "select",
+  "description": "A listbox-style dropdown select built on Radix UI Select. Composed of Select, SelectTrigger, SelectValue, SelectContent, SelectItem (plus Group/Label/Separator/ScrollUp/DownButton). The check-mark indicator and item padding use logical start/end properties, so the indicator sits on the correct side automatically under dir=\"rtl\". Content enter/exit uses the Ravan UI signature easing via tailwindcss-animate data-state utilities.",
+  "a11y": [
+    "Radix Select provides full listbox keyboard semantics (arrow keys, type-ahead, Home/End, Escape) and manages aria-activedescendant/aria-selected automatically.",
+    "SelectTrigger receives focus styling via focus:ring-2 — do not remove it.",
+    "Always give SelectValue a placeholder or ensure the selected item's text is meaningful, since that text is the trigger's accessible value.",
+    "SelectContent's Portal wrapping and SelectItem's ItemIndicator/ItemText split are what Radix's listbox keyboard handling depends on — do not remove the Portal or move ItemIndicator outside the Item without re-testing arrow-key/type-ahead navigation and screen reader announcements."
+  ],
+  "i18nKeys": [
+    "select.placeholder (caller-supplied via SelectValue placeholder prop)"
+  ],
+  "props": [
+    {
+      "name": "position",
+      "type": "\"item-aligned\" | \"popper\"",
+      "default": "popper",
+      "description": "SelectContent positioning strategy (on SelectContent)."
+    }
+  ],
+  "usage": [
+    {
+      "title": "Basic",
+      "code": "<Select onValueChange={setValue} defaultValue=\"comfortable\">\n  <SelectTrigger>\n    <SelectValue placeholder={t(\"select.placeholder\")} />\n  </SelectTrigger>\n  <SelectContent>\n    <SelectItem value=\"compact\">{t(\"density.compact\")}</SelectItem>\n    <SelectItem value=\"comfortable\">{t(\"density.comfortable\")}</SelectItem>\n  </SelectContent>\n</Select>"
+    }
+  ],
+  "tailwindExtend": {},
+  "clientBoundary": "No \"use client\" directive in this file — @radix-ui/react-select already declares it internally, so the client boundary is established there. Safe to import from a Server Component."
+}

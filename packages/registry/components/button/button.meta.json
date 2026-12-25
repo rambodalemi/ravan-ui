@@ -1,0 +1,45 @@
+{
+  "name": "button",
+  "description": "A pressable action trigger with six variants (default, secondary, outline, ghost, destructive, link) and four sizes. Built on a native <button>, or polymorphically renders as its child via asChild (Radix Slot) so it can wrap a Link or any other element while keeping button styling and behavior. Fully mirrors under dir=\"rtl\" via logical Tailwind utilities — no left/right classes are used. Uses the Ravan UI signature motion (ease-signature, duration-fast) for hover/active state and a subtle active:scale press.",
+  "a11y": [
+    "Renders a native <button> by default, so it is keyboard-focusable and activates on Enter/Space without extra ARIA.",
+    "focus-visible:ring-2 uses the --ring token so the focus indicator meets WCAG 2.4.7 in both themes.",
+    "disabled state sets pointer-events-none and opacity-50 and relies on the native disabled attribute — do not use aria-disabled alone, it still needs the DOM disabled attribute to block keyboard activation.",
+    "When asChild wraps an anchor/link, ensure the wrapped element still exposes an accessible name (visible text or aria-label).",
+    "asChild's Slot-based prop-merging is what keeps focus/keyboard activation intact when polymorphic — if you change how Comp is selected or drop the Slot import, re-test Tab/Enter/Space activation manually."
+  ],
+  "i18nKeys": [],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"default\" | \"secondary\" | \"outline\" | \"ghost\" | \"destructive\" | \"link\"",
+      "default": "default"
+    },
+    {
+      "name": "size",
+      "type": "\"default\" | \"sm\" | \"lg\" | \"icon\"",
+      "default": "default"
+    },
+    {
+      "name": "asChild",
+      "type": "boolean",
+      "default": "false",
+      "description": "Render props onto the single child element instead of a <button> (via Radix Slot)."
+    }
+  ],
+  "usage": [
+    {
+      "title": "Basic",
+      "code": "<Button>Save changes</Button>"
+    },
+    {
+      "title": "Variant and size",
+      "code": "<Button variant=\"outline\" size=\"sm\">Cancel</Button>"
+    },
+    {
+      "title": "As a link",
+      "code": "<Button asChild>\n  <a href=\"/docs\">Read the docs</a>\n</Button>"
+    }
+  ],
+  "clientBoundary": "No \"use client\" needed here — forwardRef + class-variance-authority + Radix Slot only, no hooks or browser APIs. Safe to render from a Server Component."
+}

@@ -1,0 +1,55 @@
+{
+  "name": "sidebar",
+  "description": "A composable, collapsible application sidebar: SidebarProvider (context + state + Cmd/Ctrl+B shortcut + cookie persistence), Sidebar (side/variant/collapsible), SidebarTrigger, SidebarRail, SidebarInset, SidebarHeader/Content/Footer/Separator, SidebarGroup(Label/Content), and SidebarMenu(Item/Button/Sub/SubItem/SubButton). Unlike most Sidebar ports, side is logical (\"start\" | \"end\", default \"start\") rather than physical left/right, so the default sidebar renders on the correct reading-start edge and mirrors automatically under dir=\"rtl\" — no per-project override needed. Below the md breakpoint it renders as a Radix Dialog-based off-canvas panel with a real focus trap; at md and above it's a fixed panel with an animated spacer that reserves its layout space.",
+  "a11y": [
+    "The mobile (off-canvas) sidebar is a Radix Dialog: it traps focus, closes on Escape/outside click, and restores focus to the trigger on close. It includes a visually-hidden Title and Description for screen readers — do not remove them.",
+    "SidebarTrigger is a real <button> with an sr-only label; its icon is mirrored (rtl:-scale-x-100) so the affordance still visually points toward the panel under dir=\"rtl\".",
+    "SidebarMenuButton sets aria state via data-active rather than aria-current itself — add aria-current=\"page\" alongside isActive when the item represents the current route.",
+    "SidebarRail has tabIndex={-1} (it's a pointer-only convenience alongside SidebarTrigger, not a required keyboard path) and an aria-label for the rare screen-reader user who does reach it via other means.",
+    "SidebarProvider's context is required by every other Sidebar part (Trigger, Rail, Menu*) — do not render them outside a SidebarProvider, and re-test the Cmd/Ctrl+B shortcut, the mobile off-canvas focus trap, and menu button focus order after any structural change."
+  ],
+  "i18nKeys": [],
+  "props": [
+    {
+      "name": "side",
+      "type": "\"start\" | \"end\"",
+      "default": "start",
+      "description": "Logical edge the sidebar renders on (on Sidebar). Mirrors automatically under dir=\"rtl\"."
+    },
+    {
+      "name": "variant",
+      "type": "\"sidebar\" | \"floating\" | \"inset\"",
+      "default": "sidebar",
+      "description": "Visual treatment (on Sidebar)."
+    },
+    {
+      "name": "collapsible",
+      "type": "\"offcanvas\" | \"icon\" | \"none\"",
+      "default": "offcanvas",
+      "description": "Desktop collapse behavior (on Sidebar)."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "true",
+      "description": "Initial expanded state (on SidebarProvider, uncontrolled)."
+    },
+    {
+      "name": "open / onOpenChange",
+      "type": "boolean / (open: boolean) => void",
+      "description": "Controlled expanded state (on SidebarProvider)."
+    }
+  ],
+  "usage": [
+    {
+      "title": "Basic layout",
+      "code": "<SidebarProvider>\n  <Sidebar>\n    <SidebarHeader>{t(\"app.name\")}</SidebarHeader>\n    <SidebarContent>\n      <SidebarGroup>\n        <SidebarGroupLabel>{t(\"nav.main\")}</SidebarGroupLabel>\n        <SidebarGroupContent>\n          <SidebarMenu>\n            <SidebarMenuItem>\n              <SidebarMenuButton asChild isActive>\n                <a href=\"/\">{t(\"nav.home\")}</a>\n              </SidebarMenuButton>\n            </SidebarMenuItem>\n          </SidebarMenu>\n        </SidebarGroupContent>\n      </SidebarGroup>\n    </SidebarContent>\n    <SidebarRail />\n  </Sidebar>\n  <SidebarInset>\n    <SidebarTrigger />\n    {children}\n  </SidebarInset>\n</SidebarProvider>"
+    },
+    {
+      "title": "Right-docked sidebar (still mirrors under RTL)",
+      "code": "<Sidebar side=\"end\" variant=\"floating\" collapsible=\"icon\">\n  ...\n</Sidebar>"
+    }
+  ],
+  "tailwindExtend": {},
+  "clientBoundary": "sidebar.tsx carries its own \"use client\" — required because SidebarProvider uses useState/useContext/useSyncExternalStore directly, not just inherited from its internal use of @radix-ui/react-dialog for the mobile view."
+}

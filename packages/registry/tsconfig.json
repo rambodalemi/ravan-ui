@@ -1,0 +1,12 @@
+{
+  "extends": "@ravan-ui/config/base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./*"]
+    },
+    "noEmit": true,
+    "jsx": "react-jsx"
+  },
+  "include": ["components", "lib"]
+}

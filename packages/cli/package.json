@@ -1,0 +1,57 @@
+{
+  "name": "@ravan-ui/cli",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "ravan-ui": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "prepublishOnly": "pnpm run build"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "diff": "^7.0.0",
+    "picocolors": "^1.1.0",
+    "prompts": "^2.4.2"
+  },
+  "devDependencies": {
+    "@ravan-ui/config": "workspace:*",
+    "@types/diff": "^5.2.3",
+    "@types/node": "^22.7.4",
+    "@types/prompts": "^2.4.9",
+    "eslint": "^9.39.5",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.2"
+  },
+  "description": "CLI that copies Ravan UI component source into your project.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rambodalemi/ravan-ui.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/rambodalemi/ravan-ui#readme",
+  "bugs": "https://github.com/rambodalemi/ravan-ui/issues",
+  "keywords": [
+    "react",
+    "rtl",
+    "persian",
+    "farsi",
+    "tailwindcss",
+    "components",
+    "ui"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

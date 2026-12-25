@@ -1,0 +1,18 @@
+@import "@ravan-ui/tokens/css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  min-height: 100dvh;
+}
+
+:root {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+:where([dir="rtl"], [lang="fa"]) {
+  --font-fa: var(--font-vazirmatn), var(--font-inter), ui-sans-serif, Tahoma, sans-serif;
+}

@@ -1,0 +1,35 @@
+{
+  "name": "toast",
+  "description": "An imperative notification system: low-level Radix primitives (toast.tsx), a global toast() function plus useToast() hook backed by a tiny reducer store (use-toast.ts), and a Toaster component that renders the active queue (toaster.tsx). Mount <Toaster /> once near the app root, then call toast({ title, description }) from anywhere — no provider prop-drilling required. ToastViewport uses sm:end-0 (logical) instead of sm:right-0 so the stack anchors to the correct corner under dir=\"rtl\"; ToastClose sits at end-2 top-2 for the same reason.",
+  "a11y": [
+    "ToastViewport is a Radix aria-live polite region (ordered, announced) so screen readers hear new toasts without stealing focus.",
+    "Swipe-to-dismiss is available on touch/pointer input via Radix's built-in gesture handling; ToastClose remains for keyboard/mouse users.",
+    "Each toast auto-dismisses after 5s (TOAST_REMOVE_DELAY in use-toast.ts) — keep critical/destructive messages actionable (add a ToastAction) rather than relying on users reading it in time.",
+    "The dispatch flow in use-toast.ts and the open/onOpenChange wiring in toaster.tsx are what let ToastViewport's aria-live region announce and dismiss toasts correctly — changing that flow, or dropping onOpenChange, requires re-testing screen reader announcements and swipe/keyboard dismissal."
+  ],
+  "i18nKeys": [
+    "toast.title (caller-supplied)",
+    "toast.description (caller-supplied)",
+    "toast.action (caller-supplied)"
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"default\" | \"destructive\"",
+      "default": "default",
+      "description": "Passed in the object given to toast({...})."
+    }
+  ],
+  "usage": [
+    {
+      "title": "Mount once",
+      "code": "// app/layout.tsx\nimport { Toaster } from \"@/components/ui/toaster\";\n\nexport default function RootLayout({ children }) {\n  return (\n    <html>\n      <body>\n        {children}\n        <Toaster />\n      </body>\n    </html>\n  );\n}"
+    },
+    {
+      "title": "Fire a toast",
+      "code": "import { toast } from \"@/components/ui/use-toast\";\n\ntoast({ title: t(\"toast.savedTitle\"), description: t(\"toast.savedDescription\") });"
+    }
+  ],
+  "tailwindExtend": {},
+  "clientBoundary": "toast.tsx, use-toast.ts, and toaster.tsx all carry their own \"use client\" — required because use-toast.ts's reducer/hook and toaster.tsx's useToast() call use React state directly, not just inherited from Radix. Keep the directive on all three files if you split or rename them."
+}

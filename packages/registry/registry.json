@@ -1,0 +1,86 @@
+{
+  "name": "ravan-ui",
+  "components": [
+    {
+      "name": "button",
+      "type": "ui",
+      "description": "Pressable action trigger with six variants and four sizes.",
+      "files": ["button.tsx"],
+      "registryDependencies": [],
+      "dependencies": ["@radix-ui/react-slot", "class-variance-authority"],
+      "meta": "button.meta.json"
+    },
+    {
+      "name": "input",
+      "type": "ui",
+      "description": "Styled native text input.",
+      "files": ["input.tsx"],
+      "registryDependencies": [],
+      "dependencies": [],
+      "meta": "input.meta.json"
+    },
+    {
+      "name": "select",
+      "type": "ui",
+      "description": "Listbox-style dropdown select.",
+      "files": ["select.tsx"],
+      "registryDependencies": [],
+      "dependencies": ["@radix-ui/react-select", "lucide-react"],
+      "meta": "select.meta.json"
+    },
+    {
+      "name": "dialog",
+      "type": "ui",
+      "description": "Modal dialog with header/footer/title/description parts.",
+      "files": ["dialog.tsx"],
+      "registryDependencies": [],
+      "dependencies": ["@radix-ui/react-dialog", "lucide-react"],
+      "meta": "dialog.meta.json"
+    },
+    {
+      "name": "tooltip",
+      "type": "ui",
+      "description": "Hover/focus popover for short supplementary text.",
+      "files": ["tooltip.tsx"],
+      "registryDependencies": [],
+      "dependencies": ["@radix-ui/react-tooltip"],
+      "meta": "tooltip.meta.json"
+    },
+    {
+      "name": "card",
+      "type": "ui",
+      "description": "Composable content container with header/content/footer parts.",
+      "files": ["card.tsx"],
+      "registryDependencies": [],
+      "dependencies": [],
+      "meta": "card.meta.json"
+    },
+    {
+      "name": "tabs",
+      "type": "ui",
+      "description": "Tabbed panel layout.",
+      "files": ["tabs.tsx"],
+      "registryDependencies": [],
+      "dependencies": ["@radix-ui/react-tabs"],
+      "meta": "tabs.meta.json"
+    },
+    {
+      "name": "toast",
+      "type": "ui",
+      "description": "Imperative toast notification system with a global toast() function.",
+      "files": ["toast.tsx", "use-toast.ts", "toaster.tsx"],
+      "registryDependencies": [],
+      "dependencies": ["@radix-ui/react-toast", "class-variance-authority", "lucide-react"],
+      "meta": "toast.meta.json"
+    },
+    {
+      "name": "sidebar",
+      "type": "ui",
+      "description": "Composable, collapsible application sidebar with a logical start/end side that mirrors under RTL.",
+      "files": ["sidebar.tsx"],
+      "registryDependencies": [],
+      "dependencies": ["@radix-ui/react-dialog", "@radix-ui/react-slot", "class-variance-authority", "lucide-react"],
+      "meta": "sidebar.meta.json"
+    }
+  ]
+}
