@@ -1,0 +1,64 @@
+{
+  "name": "otp-input",
+  "description": "A one-time code field built on input-otp. It accepts Persian, Arabic and Latin digits and always returns Latin digits. The boxes run left to right in every language. Pasting a whole SMS fills the code when the message has exactly one number of the right length. Resending the code and its countdown are left to the consumer.",
+  "descriptionFa": "فیلد کد یک‌بارمصرف. رقم فارسی، عربی و لاتین را می‌پذیرد و همیشه رقم لاتین برمی‌گرداند. خانه‌ها در هر زبانی از چپ به راست پر می‌شوند. اگر کل پیامک را بچسبانید و فقط یک عدد با طول درست داشته باشد، کد خودش پر می‌شود. ارسال دوباره و شمارش معکوس با برنامه‌ی شماست.",
+  "underlyingLibrary": "input-otp",
+  "a11y": [
+    "It is one native input under decorative boxes, so screen readers and paste work as in any text field.",
+    "autoComplete=\"one-time-code\" and inputMode=\"numeric\" let phones offer the code from an SMS.",
+    "The error uses role=\"alert\" and hides on the next edit.",
+    "Input depends on the single transparent input from input-otp. Do not split it into one input per box without re-testing keyboard navigation and screen reader behavior."
+  ],
+  "i18nKeys": [
+    "otp.label (aria-label)",
+    "otp.error (error prop)"
+  ],
+  "props": [
+    {
+      "name": "value / defaultValue",
+      "type": "string",
+      "description": "Latin digits."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void"
+    },
+    {
+      "name": "onComplete",
+      "type": "(value: string) => void",
+      "description": "Called once each time an edit completes the code."
+    },
+    {
+      "name": "length",
+      "type": "number",
+      "default": "6"
+    },
+    {
+      "name": "error",
+      "type": "ReactNode",
+      "description": "Message to show. true shows a default message to screen readers only."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Submits the Latin digits."
+    },
+    {
+      "name": "locale",
+      "type": "\"fa\" | \"en\"",
+      "default": "fa",
+      "description": "Language of the digits, texts and layout direction."
+    }
+  ],
+  "usage": [
+    {
+      "title": "Basic",
+      "code": "<OtpInput name=\"code\" error={error} onComplete={verify} />"
+    },
+    {
+      "title": "React Hook Form",
+      "code": "<Controller\n  control={control}\n  name=\"code\"\n  render={({ field: { onChange, ...field }, fieldState }) => (\n    <OtpInput {...field} onValueChange={onChange} aria-invalid={fieldState.invalid || undefined} />\n  )}\n/>"
+    }
+  ],
+  "clientBoundary": "Has its own \"use client\": it keeps the code and the hidden state of the error in React state."
+}

@@ -9,10 +9,8 @@ body {
 }
 
 :root {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
-}
-
-:where([dir="rtl"], [lang="fa"]) {
-  --font-fa: var(--font-vazirmatn), var(--font-inter), ui-sans-serif, Tahoma, sans-serif;
+  --font-sans: "Inter", var(--font-vazirmatn), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", var(--font-vazirmatn), var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, "Cascadia Code", var(--font-vazirmatn), monospace;
+  --font-fa: var(--font-vazirmatn), var(--font-inter), Tahoma, sans-serif;
 }

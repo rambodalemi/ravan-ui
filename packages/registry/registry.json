@@ -7,7 +7,7 @@
       "description": "Pressable action trigger with six variants and four sizes.",
       "files": ["button.tsx"],
       "registryDependencies": [],
-      "dependencies": ["@radix-ui/react-slot", "class-variance-authority"],
+      "dependencies": ["radix-ui@^1.10.1", "class-variance-authority"],
       "meta": "button.meta.json"
     },
     {
@@ -25,7 +25,7 @@
       "description": "Listbox-style dropdown select.",
       "files": ["select.tsx"],
       "registryDependencies": [],
-      "dependencies": ["@radix-ui/react-select", "lucide-react"],
+      "dependencies": ["radix-ui@^1.10.1", "lucide-react"],
       "meta": "select.meta.json"
     },
     {
@@ -34,7 +34,7 @@
       "description": "Modal dialog with header/footer/title/description parts.",
       "files": ["dialog.tsx"],
       "registryDependencies": [],
-      "dependencies": ["@radix-ui/react-dialog", "lucide-react"],
+      "dependencies": ["radix-ui@^1.10.1", "lucide-react"],
       "meta": "dialog.meta.json"
     },
     {
@@ -43,7 +43,7 @@
       "description": "Hover/focus popover for short supplementary text.",
       "files": ["tooltip.tsx"],
       "registryDependencies": [],
-      "dependencies": ["@radix-ui/react-tooltip"],
+      "dependencies": ["radix-ui@^1.10.1"],
       "meta": "tooltip.meta.json"
     },
     {
@@ -61,7 +61,7 @@
       "description": "Tabbed panel layout.",
       "files": ["tabs.tsx"],
       "registryDependencies": [],
-      "dependencies": ["@radix-ui/react-tabs"],
+      "dependencies": ["radix-ui@^1.10.1"],
       "meta": "tabs.meta.json"
     },
     {
@@ -70,7 +70,7 @@
       "description": "Imperative toast notification system with a global toast() function.",
       "files": ["toast.tsx", "use-toast.ts", "toaster.tsx"],
       "registryDependencies": [],
-      "dependencies": ["@radix-ui/react-toast", "class-variance-authority", "lucide-react"],
+      "dependencies": ["radix-ui@^1.10.1", "class-variance-authority", "lucide-react"],
       "meta": "toast.meta.json"
     },
     {
@@ -79,8 +79,79 @@
       "description": "Composable, collapsible application sidebar with a logical start/end side that mirrors under RTL.",
       "files": ["sidebar.tsx"],
       "registryDependencies": [],
-      "dependencies": ["@radix-ui/react-dialog", "@radix-ui/react-slot", "class-variance-authority", "lucide-react"],
+      "dependencies": ["radix-ui@^1.10.1", "class-variance-authority", "lucide-react"],
       "meta": "sidebar.meta.json"
+    },
+    {
+      "name": "direction",
+      "type": "ui",
+      "description": "Tells Radix primitives which way the page reads.",
+      "files": ["direction.tsx"],
+      "registryDependencies": [],
+      "dependencies": ["radix-ui@^1.10.1"],
+      "meta": "direction.meta.json"
+    },
+    {
+      "name": "jalali-date-picker",
+      "type": "ui",
+      "description": "Jalali date and date range field with a calendar and an ISO value.",
+      "files": ["jalali-date-picker.tsx", "jalali-date.ts"],
+      "registryDependencies": ["persian"],
+      "dependencies": ["@daypicker/persian@10", "radix-ui@^1.10.1", "lucide-react"],
+      "meta": "jalali-date-picker.meta.json"
+    },
+    {
+      "name": "toman-input",
+      "type": "ui",
+      "description": "Amount field in whole toman with live grouping and the amount in words.",
+      "files": ["toman-input.tsx"],
+      "registryDependencies": ["persian"],
+      "dependencies": [],
+      "meta": "toman-input.meta.json"
+    },
+    {
+      "name": "persian-number-input",
+      "type": "ui",
+      "description": "Number field for Persian, Arabic and Latin digits.",
+      "files": ["persian-number-input.tsx"],
+      "registryDependencies": ["persian"],
+      "dependencies": ["lucide-react"],
+      "meta": "persian-number-input.meta.json"
+    },
+    {
+      "name": "otp-input",
+      "type": "ui",
+      "description": "One-time code field that reads any digit set and whole SMS texts.",
+      "files": ["otp-input.tsx"],
+      "registryDependencies": ["persian"],
+      "dependencies": ["input-otp"],
+      "meta": "otp-input.meta.json"
+    },
+    {
+      "name": "iranian-phone-input",
+      "type": "ui",
+      "description": "Iranian mobile number field with an E.164 value.",
+      "files": ["iranian-phone-input.tsx"],
+      "registryDependencies": ["persian"],
+      "dependencies": [],
+      "meta": "iranian-phone-input.meta.json"
+    },
+    {
+      "name": "data-table",
+      "type": "ui",
+      "description": "Sortable, searchable, paginated table for Persian data.",
+      "files": ["data-table.tsx"],
+      "registryDependencies": ["persian"],
+      "dependencies": ["radix-ui@^1.10.1", "@tanstack/react-table@9", "lucide-react"],
+      "meta": "data-table.meta.json"
+    },
+    {
+      "name": "persian",
+      "type": "lib",
+      "description": "Digits, numbers, text, mobile and toman helpers shared by the Persian components.",
+      "files": ["persian.ts"],
+      "registryDependencies": [],
+      "dependencies": []
     }
   ]
 }

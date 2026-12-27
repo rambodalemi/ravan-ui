@@ -1,0 +1,77 @@
+{
+  "name": "toman-input",
+  "description": "An amount field in whole toman. It groups digits while typing, keeps the caret in place, shows the unit beside the text and can write the amount in words. The value is a safe integer or null: empty is not zero. A fraction, a minus sign or commas that do not group digits by three stay visible with an error, the value becomes null and the form cannot be submitted until it is corrected. Pasted text with rial is refused, never converted. Use the exported tomanToRial for payment gateways that expect rial.",
+  "descriptionFa": "فیلد مبلغ به تومان. هنگام تایپ رقم‌ها را سه‌تا‌سه‌تا جدا می‌کند، مکان‌نما را نگه می‌دارد و مبلغ را به حروف می‌نویسد. مقدار عدد صحیح یا null است و خالی با صفر فرق دارد. مبلغ اعشاری یا منفی، یا مبلغی که ویرگول‌هایش رقم‌ها را سه‌تا‌سه‌تا جدا نمی‌کنند، با پیام خطا در فیلد می‌ماند، مقدار null می‌شود و فرم تا اصلاح آن ارسال نمی‌شود. مبلغ ریالی چسبانده‌شده را هم نمی‌پذیرد. برای درگاه پرداخت از tomanToRial استفاده کنید.",
+  "a11y": [
+    "The amount in words and the unit are linked with aria-describedby, so a screen reader reads them after the value.",
+    "min and max are checked on blur and on submit. A fraction or minus sign is reported at once. The message uses role=\"alert\" and sets aria-invalid.",
+    "Always pair it with a label. The unit suffix is not a label.",
+    "Announcing the amount depends on the aria-describedby ids built from id. Do not remove them without re-testing keyboard navigation and screen reader behavior."
+  ],
+  "i18nKeys": [
+    "tomanInput.min, tomanInput.max, tomanInput.notWhole, tomanInput.invalidPaste, tomanInput.tooLarge (messages prop)",
+    "tomanInput.suffix (suffix prop)"
+  ],
+  "props": [
+    {
+      "name": "value / defaultValue",
+      "type": "number | null",
+      "description": "Whole toman."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: number | null) => void"
+    },
+    {
+      "name": "min / max",
+      "type": "number",
+      "description": "Checked on blur. The value is never changed for the user."
+    },
+    {
+      "name": "showWords",
+      "type": "boolean",
+      "default": "true"
+    },
+    {
+      "name": "formatWords",
+      "type": "(value: number) => string",
+      "description": "Replaces the amount in words."
+    },
+    {
+      "name": "suffix",
+      "type": "string",
+      "default": "تومان"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Adds a hidden input that submits the amount in Latin digits."
+    },
+    {
+      "name": "locale",
+      "type": "\"fa\" | \"en\"",
+      "default": "fa",
+      "description": "Language of the digits, texts and layout direction."
+    },
+    {
+      "name": "messages",
+      "type": "Partial<TomanInputMessages>",
+      "description": "Overrides the error texts."
+    }
+  ],
+  "usage": [
+    {
+      "title": "Basic",
+      "code": "<label htmlFor=\"price\">مبلغ</label>\n<TomanInput id=\"price\" name=\"price\" min={10000} />"
+    },
+    {
+      "title": "Send rial to a gateway",
+      "code": "import { tomanToRial } from \"@/components/ui/toman-input\";\n\nawait pay({ amount: tomanToRial(price) });"
+    },
+    {
+      "title": "React Hook Form",
+      "code": "<Controller\n  control={control}\n  name=\"price\"\n  render={({ field: { onChange, ...field }, fieldState }) => (\n    <TomanInput {...field} onValueChange={onChange} aria-invalid={fieldState.invalid || undefined} />\n  )}\n/>"
+    }
+  ],
+  "clientBoundary": "Has its own \"use client\": it keeps the text being edited in React state and restores the caret in a layout effect."
+}

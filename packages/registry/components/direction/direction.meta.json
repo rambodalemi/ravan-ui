@@ -1,0 +1,25 @@
+{
+  "name": "direction",
+  "description": "DirectionProvider tells Radix primitives which way the page reads. Radix ignores the DOM dir attribute and falls back to ltr, so arrow keys, submenus and swipes are wrong under RTL without it. Wrap the app once, and also set dir on the html element. It works through React context, so take every Radix primitive from the radix-ui package, as all Ravan components do. Separate @radix-ui/react-* packages can bring a second context that stays ltr.",
+  "descriptionFa": "جهت صفحه را به کامپوننت‌های Radix اعلام می‌کند. Radix ویژگی dir صفحه را نمی‌خواند و بدون این کامپوننت، کلیدهای جهت‌دار و کشیدن در راست‌به‌چپ برعکس کار می‌کنند. یک بار دور کل برنامه قرار بگیرد.",
+  "a11y": [
+    "Arrow keys in Tabs, Select and other Radix primitives follow this value, not the DOM.",
+    "DirectionProvider only sets React context. It depends on dir on the html element for layout. Do not remove either one without re-testing keyboard navigation and screen reader behavior."
+  ],
+  "i18nKeys": [],
+  "props": [
+    {
+      "name": "dir",
+      "type": "\"rtl\" | \"ltr\"",
+      "default": "rtl",
+      "description": "Reading direction for every Radix primitive below it."
+    }
+  ],
+  "usage": [
+    {
+      "title": "Root layout",
+      "code": "<html lang=\"fa\" dir=\"rtl\">\n  <body>\n    <DirectionProvider>{children}</DirectionProvider>\n  </body>\n</html>"
+    }
+  ],
+  "clientBoundary": "No \"use client\" directive in this file: radix-ui/direction already declares it, so the client boundary is established there. A Server Component can render DirectionProvider. Call useDirection from a Client Component only."
+}

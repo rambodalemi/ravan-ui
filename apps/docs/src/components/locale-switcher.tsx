@@ -5,7 +5,10 @@ import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 
-const LABELS: Record<string, string> = { en: "EN", fa: "FA" };
+const LABELS: Record<string, { text: string; name: string }> = {
+  fa: { text: "فا", name: "فارسی" },
+  en: { text: "EN", name: "English" },
+};
 
 export function LocaleSwitcher() {
   const locale = useLocale();
@@ -20,14 +23,17 @@ export function LocaleSwitcher() {
           type="button"
           onClick={() => router.replace(pathname, { locale: code })}
           className={cn(
-            "rounded-sm px-2 py-1 text-xs font-medium transition-colors duration-fast ease-signature",
+            "inline-flex min-w-8 items-center justify-center rounded-sm px-2 py-1 text-xs font-medium coarse:min-h-10 coarse:min-w-10 transition-colors duration-fast ease-signature",
+            "focus:outline-none focus-visible:ring-2 focus-visible:ring-ring",
             code === locale
-              ? "bg-primary text-primary-foreground"
-              : "text-muted-foreground hover:bg-secondary hover:text-secondary-foreground",
+              ? "bg-foreground text-background"
+              : "text-muted-foreground hover:bg-muted hover:text-foreground",
           )}
+          lang={code}
+          aria-label={LABELS[code]?.name}
           aria-pressed={code === locale}
         >
-          {LABELS[code]}
+          {LABELS[code]?.text}
         </button>
       ))}
     </div>

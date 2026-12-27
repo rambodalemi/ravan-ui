@@ -1,6 +1,7 @@
 {
   "name": "input",
-  "description": "A styled native <input> covering text, email, password, number, file, etc. Text alignment uses text-start so it follows the ambient dir attribute automatically; no RTL-specific overrides are needed. Focus and border-color transitions use the Ravan UI signature easing.",
+  "description": "A styled native <input> for text, email, password, file and similar. Text alignment uses text-start, so it follows the ambient dir attribute. The font is 16px on small and touch screens, which stops iOS from zooming on focus. For numbers, amounts, mobile numbers and dates use the matching Persian component: type=\"number\" rejects Persian digits.",
+  "descriptionFa": "فیلد متنی ساده برای متن، ایمیل، رمز عبور و فایل. متن از سمت شروع خط چیده می‌شود و اندازه‌ی قلم در موبایل ۱۶ پیکسل است تا مرورگر صفحه را بزرگ نکند. برای عدد، مبلغ، موبایل و تاریخ از کامپوننت‌های مخصوص همان داده استفاده کنید.",
   "a11y": [
     "This is a bare input with no attached <label> — always pair it with a <label htmlFor> or aria-label in usage; the component intentionally does not inject one so forms control their own label markup and i18n strings.",
     "focus-visible:ring-2 provides a visible focus indicator independent of the browser default outline.",
@@ -15,7 +16,7 @@
       "name": "type",
       "type": "string",
       "default": "text",
-      "description": "Any native input type, e.g. text, email, password, number, file."
+      "description": "A native input type such as text, email, password or file. Avoid number: it rejects Persian digits."
     }
   ],
   "usage": [

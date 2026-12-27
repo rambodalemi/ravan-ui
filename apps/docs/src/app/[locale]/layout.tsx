@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
+import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
+import { DirectionProvider } from "@ravan-ui/registry/direction";
 import { SiteHeader } from "@/components/site-header";
 import { fraunces, inter, vazirmatn } from "@/lib/fonts";
 import { cn } from "@/lib/utils";
@@ -12,11 +13,11 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export const metadata: Metadata = {
-  title: "Ravan UI",
-  description:
-    "An open-source React component system with first-class RTL/i18n support, AI-native component metadata, and an authored visual identity.",
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "home" });
+  return { title: "Ravan UI", description: t("subtitle") };
+}
 
 export default async function LocaleLayout({
   children,
@@ -40,8 +41,10 @@ export default async function LocaleLayout({
     >
       <body className="min-h-dvh bg-background font-sans text-foreground antialiased">
         <NextIntlClientProvider messages={messages}>
-          <SiteHeader />
-          {children}
+          <DirectionProvider dir={dir}>
+            <SiteHeader />
+            {children}
+          </DirectionProvider>
         </NextIntlClientProvider>
       </body>
     </html>

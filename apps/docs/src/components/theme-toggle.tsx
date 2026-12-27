@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Moon, Sun } from "lucide-react";
 import { Button } from "@ravan-ui/registry/button";
 
 export function ThemeToggle() {
+  const t = useTranslations("common");
   const [dark, setDark] = useState(false);
 
   useEffect(() => {
@@ -26,7 +28,7 @@ export function ThemeToggle() {
   }
 
   return (
-    <Button variant="ghost" size="icon" onClick={toggle} aria-label="Toggle theme">
+    <Button variant="ghost" size="icon" onClick={toggle} aria-label={t("toggleTheme")}>
       {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
     </Button>
   );

@@ -17,23 +17,31 @@
     "./toast/use-toast": "./components/toast/use-toast.ts",
     "./toast/toaster": "./components/toast/toaster.tsx",
     "./sidebar": "./components/sidebar/sidebar.tsx",
+    "./direction": "./components/direction/direction.tsx",
+    "./jalali-date-picker": "./components/jalali-date-picker/jalali-date-picker.tsx",
+    "./jalali-date-picker/jalali-date": "./components/jalali-date-picker/jalali-date.ts",
+    "./toman-input": "./components/toman-input/toman-input.tsx",
+    "./persian-number-input": "./components/persian-number-input/persian-number-input.tsx",
+    "./otp-input": "./components/otp-input/otp-input.tsx",
+    "./iranian-phone-input": "./components/iranian-phone-input/iranian-phone-input.tsx",
+    "./data-table": "./components/data-table/data-table.tsx",
     "./components/*": "./components/*",
-    "./lib/utils": "./lib/utils.ts"
+    "./lib/utils": "./lib/utils.ts",
+    "./lib/persian": "./lib/persian.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test": "vitest run"
   },
   "dependencies": {
-    "@radix-ui/react-dialog": "^1.1.2",
-    "@radix-ui/react-select": "^2.1.2",
-    "@radix-ui/react-slot": "^1.1.0",
-    "@radix-ui/react-tabs": "^1.1.1",
-    "@radix-ui/react-toast": "^1.2.2",
-    "@radix-ui/react-tooltip": "^1.1.3",
+    "@daypicker/persian": "^10.0.3",
+    "@tanstack/react-table": "^9.3.8",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.1",
+    "input-otp": "^1.5.0",
     "lucide-react": "^0.451.0",
+    "radix-ui": "^1.10.1",
     "tailwind-merge": "^2.5.3"
   },
   "peerDependencies": {
@@ -42,11 +50,16 @@
   },
   "devDependencies": {
     "@ravan-ui/config": "workspace:*",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.1",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
+    "jsdom": "^27.0.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
-    "typescript": "^5.6.2"
+    "react-hook-form": "^7.94.0",
+    "typescript": "^5.6.2",
+    "vitest": "^5.1.2"
   }
 }

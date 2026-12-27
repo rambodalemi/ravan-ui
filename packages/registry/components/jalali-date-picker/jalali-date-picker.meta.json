@@ -1,0 +1,80 @@
+{
+  "name": "jalali-date-picker",
+  "description": "A Jalali date field with a calendar, for one day or a range. The value is always a Gregorian YYYY-MM-DD string, never a Date, so time zones cannot move it. People can type 1405/10/6, 1405-10-06 or 14051006 in Persian, Arabic or Latin digits, or use the calendar. Not included: times, more than one month at a time, and week or month selection. Days inside a range are not checked against isDateDisabled, only its two ends are. Years 1200 to 1500 are accepted.",
+  "descriptionFa": "فیلد تاریخ شمسی با تقویم، برای یک روز یا یک بازه. مقدار همیشه رشته‌ی میلادی YYYY-MM-DD است، پس منطقه‌ی زمانی آن را جابه‌جا نمی‌کند. تاریخ را می‌توان با رقم فارسی، عربی یا لاتین تایپ کرد یا از تقویم برداشت. تاریخ ناموجود، مثل ۳۰ اسفند سال غیرکبیسه، پذیرفته نمی‌شود.",
+  "underlyingLibrary": "@daypicker/persian (React DayPicker 10) and Radix Popover",
+  "a11y": [
+    "The calendar is a grid: arrow keys move by day and week, Page Up and Page Down by month, Shift with them by year, Home and End within the week. ArrowLeft is the next day in Persian.",
+    "ArrowDown in the field opens the calendar and moves focus to the selected day or today. Escape or a selection returns focus to the calendar button.",
+    "Each day is announced as a full Persian date. Fridays also have the closed-day color, but the weekday is in the name, so color is not the only sign.",
+    "Always give the field a label with htmlFor or aria-label. In range mode aria-label names the group and each field has its own name.",
+    "Keyboard use depends on the DayPicker grid and its autoFocus inside Popover.Content. Do not replace the day buttons without re-testing keyboard navigation and screen reader behavior."
+  ],
+  "i18nKeys": [
+    "datePicker.* (labels prop, Persian defaults, English with locale=\"en\")"
+  ],
+  "props": [
+    {
+      "name": "mode",
+      "type": "\"single\" | \"range\"",
+      "default": "single"
+    },
+    {
+      "name": "value / defaultValue",
+      "type": "string | null, or { from, to } in range mode",
+      "description": "Gregorian YYYY-MM-DD."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value) => void",
+      "description": "Receives null while the text is not an allowed date."
+    },
+    {
+      "name": "min / max",
+      "type": "string",
+      "description": "First and last allowed day, Gregorian YYYY-MM-DD."
+    },
+    {
+      "name": "isDateDisabled",
+      "type": "(date: string) => boolean",
+      "description": "Receives Gregorian YYYY-MM-DD."
+    },
+    {
+      "name": "showLongDate",
+      "type": "boolean",
+      "default": "true",
+      "description": "Shows the date in words under the field."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Adds a hidden input that submits the ISO date. In range mode the names are name.from and name.to."
+    },
+    {
+      "name": "locale",
+      "type": "\"fa\" | \"en\"",
+      "default": "fa",
+      "description": "Language of the digits, texts and layout direction."
+    },
+    {
+      "name": "labels",
+      "type": "Partial<JalaliDatePickerLabels>",
+      "description": "Overrides any text."
+    }
+  ],
+  "usage": [
+    {
+      "title": "Basic",
+      "code": "<label htmlFor=\"delivery\">تاریخ تحویل</label>\n<JalaliDatePicker id=\"delivery\" name=\"delivery\" min=\"2026-12-27\" />"
+    },
+    {
+      "title": "Range",
+      "code": "<JalaliDatePicker\n  mode=\"range\"\n  aria-label=\"بازه سفر\"\n  value={range}\n  onValueChange={setRange}\n/>"
+    },
+    {
+      "title": "React Hook Form",
+      "code": "<Controller\n  control={control}\n  name=\"delivery\"\n  render={({ field: { onChange, ...field }, fieldState }) => (\n    <JalaliDatePicker {...field} onValueChange={onChange} aria-invalid={fieldState.invalid || undefined} />\n  )}\n/>"
+    }
+  ],
+  "clientBoundary": "Has its own \"use client\": it keeps the typed text and the popover state in React state. jalali-date.ts has no React code and also runs on a server."
+}

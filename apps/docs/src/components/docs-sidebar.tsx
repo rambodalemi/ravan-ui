@@ -31,10 +31,12 @@ const GUIDES = [
 
 export function DocsSidebar({ components }: DocsSidebarProps) {
   const t = useTranslations("docs.nav");
+  const tComponents = useTranslations("components.names");
+  const tNav = useTranslations("nav");
   const pathname = usePathname();
 
   return (
-    <Sidebar style={{ top: "3.5rem" }}>
+    <Sidebar label={tNav("docs")} description={tNav("sidebarDescription")} style={{ top: "3.5rem" }}>
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupLabel>{t("gettingStarted")}</SidebarGroupLabel>
@@ -75,9 +77,7 @@ export function DocsSidebar({ components }: DocsSidebarProps) {
                 return (
                   <SidebarMenuItem key={component.name}>
                     <SidebarMenuButton asChild isActive={pathname === href}>
-                      <Link href={href} className="capitalize">
-                        {component.name}
-                      </Link>
+                      <Link href={href}>{tComponents(component.name)}</Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 );
@@ -86,7 +86,7 @@ export function DocsSidebar({ components }: DocsSidebarProps) {
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
-      <SidebarRail />
+      <SidebarRail label={tNav("toggleSidebar")} />
     </Sidebar>
   );
 }

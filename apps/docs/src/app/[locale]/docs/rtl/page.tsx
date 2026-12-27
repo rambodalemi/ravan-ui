@@ -20,14 +20,23 @@ export default function RtlGuidePage() {
         <p>{t("fontBody")}</p>
         <CodeBlock
           code={
-            ':where([dir="rtl"], [lang="fa"]) {\n  --font-sans: var(--font-fa);\n  --font-display: var(--font-fa);\n  --font-mono: var(--font-fa);\n}'
+            ':root[dir="rtl"],\n:root[lang="fa"] {\n  --font-sans: var(--font-fa);\n  --font-display: var(--font-fa);\n  --leading-base: 1.75rem;\n}'
           }
         />
       </DocsSection>
 
       <DocsSection title={t("transformsTitle")}>
         <p>{t("transformsBody")}</p>
-        <CodeBlock code={'"fixed start-1/2 -translate-x-1/2 rtl:translate-x-1/2"'} />
+        <CodeBlock code={'"fixed inset-0 m-auto h-fit w-[calc(100%-2rem)] max-w-lg"'} />
+      </DocsSection>
+
+      <DocsSection title={t("directionTitle")}>
+        <p>{t("directionBody")}</p>
+        <CodeBlock
+          code={
+            '<html lang="fa" dir="rtl">\n  <body>\n    <DirectionProvider>{children}</DirectionProvider>\n  </body>\n</html>'
+          }
+        />
       </DocsSection>
 
       <DocsSection title={t("nextIntlTitle")}>

@@ -11,13 +11,16 @@ export default function ComponentsPage() {
       <p className="mt-2 max-w-xl text-muted-foreground">{t("subtitle")}</p>
 
       <ul className="mt-8 divide-y divide-border overflow-hidden rounded-md border border-border">
-        {registryIndex.components.map((component) => (
+        {registryIndex.components.filter(({ type }) => type === "ui").map((component) => (
           <li key={component.name}>
             <Link
               href={`/docs/components/${component.name}`}
-              className="flex items-center justify-between px-4 py-3 text-sm font-medium capitalize text-foreground transition-colors duration-fast ease-signature hover:bg-secondary"
+              className="flex flex-wrap items-baseline justify-between gap-x-4 px-4 py-3 text-sm font-medium text-foreground transition-colors duration-fast ease-signature hover:bg-muted"
             >
-              {component.name}
+              {t(`names.${component.name}`)}
+              <span dir="ltr" className="font-mono text-xs font-normal text-muted-foreground">
+                {component.name}
+              </span>
             </Link>
           </li>
         ))}

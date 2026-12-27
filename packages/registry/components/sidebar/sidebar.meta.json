@@ -1,6 +1,7 @@
 {
   "name": "sidebar",
   "description": "A composable, collapsible application sidebar: SidebarProvider (context + state + Cmd/Ctrl+B shortcut + cookie persistence), Sidebar (side/variant/collapsible), SidebarTrigger, SidebarRail, SidebarInset, SidebarHeader/Content/Footer/Separator, SidebarGroup(Label/Content), and SidebarMenu(Item/Button/Sub/SubItem/SubButton). Unlike most Sidebar ports, side is logical (\"start\" | \"end\", default \"start\") rather than physical left/right, so the default sidebar renders on the correct reading-start edge and mirrors automatically under dir=\"rtl\" — no per-project override needed. Below the md breakpoint it renders as a Radix Dialog-based off-canvas panel with a real focus trap; at md and above it's a fixed panel with an animated spacer that reserves its layout space.",
+  "descriptionFa": "نوار کناری جمع‌شونده برای برنامه. لبه‌ی آن منطقی است (start یا end)، بنابراین در راست‌به‌چپ خودش سمت راست می‌نشیند. در موبایل به پنل کشویی تبدیل می‌شود.",
   "a11y": [
     "The mobile (off-canvas) sidebar is a Radix Dialog: it traps focus, closes on Escape/outside click, and restores focus to the trigger on close. It includes a visually-hidden Title and Description for screen readers — do not remove them.",
     "SidebarTrigger is a real <button> with an sr-only label; its icon is mirrored (rtl:-scale-x-100) so the affordance still visually points toward the panel under dir=\"rtl\".",
@@ -8,7 +9,11 @@
     "SidebarRail has tabIndex={-1} (it's a pointer-only convenience alongside SidebarTrigger, not a required keyboard path) and an aria-label for the rare screen-reader user who does reach it via other means.",
     "SidebarProvider's context is required by every other Sidebar part (Trigger, Rail, Menu*) — do not render them outside a SidebarProvider, and re-test the Cmd/Ctrl+B shortcut, the mobile off-canvas focus trap, and menu button focus order after any structural change."
   ],
-  "i18nKeys": [],
+  "i18nKeys": [
+    "sidebar.label (Sidebar label prop)",
+    "sidebar.description (Sidebar description prop)",
+    "sidebar.toggle (SidebarTrigger and SidebarRail label prop)"
+  ],
   "props": [
     {
       "name": "side",
@@ -38,6 +43,18 @@
       "name": "open / onOpenChange",
       "type": "boolean / (open: boolean) => void",
       "description": "Controlled expanded state (on SidebarProvider)."
+    },
+    {
+      "name": "label / description",
+      "type": "string",
+      "default": "نوار کناری / فهرست ناوبری",
+      "description": "Accessible name and description of the mobile panel (on Sidebar)."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "باز و بسته کردن نوار کناری",
+      "description": "Accessible name (on SidebarTrigger and SidebarRail)."
     }
   ],
   "usage": [
@@ -51,5 +68,5 @@
     }
   ],
   "tailwindExtend": {},
-  "clientBoundary": "sidebar.tsx carries its own \"use client\" — required because SidebarProvider uses useState/useContext/useSyncExternalStore directly, not just inherited from its internal use of @radix-ui/react-dialog for the mobile view."
+  "clientBoundary": "sidebar.tsx carries its own \"use client\" — required because SidebarProvider uses useState/useContext/useSyncExternalStore directly, not just inherited from its internal use of radix-ui/dialog for the mobile view."
 }

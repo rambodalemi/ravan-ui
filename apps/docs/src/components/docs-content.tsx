@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Check, Copy } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -16,12 +17,13 @@ export function DocsSection({ title, children }: { title: string; children: Reac
   return (
     <section className="mt-10">
       <h2 className="font-display text-lg font-semibold text-foreground">{title}</h2>
-      <div className="mt-3 space-y-3 text-sm leading-relaxed text-muted-foreground">{children}</div>
+      <div className="mt-3 space-y-3 text-sm text-muted-foreground">{children}</div>
     </section>
   );
 }
 
 export function CodeBlock({ code, className }: { code: string; className?: string }) {
+  const t = useTranslations("common");
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
@@ -35,10 +37,10 @@ export function CodeBlock({ code, className }: { code: string; className?: strin
   }
 
   return (
-    <div className="group/code relative">
+    <div dir="ltr" className="relative">
       <pre
         className={cn(
-          "overflow-x-auto rounded-md border border-border bg-secondary p-4 pe-10 text-start text-xs text-secondary-foreground",
+          "overflow-x-auto rounded-md border border-border bg-muted p-4 pe-14 text-start font-mono text-xs text-foreground",
           className,
         )}
       >
@@ -47,10 +49,10 @@ export function CodeBlock({ code, className }: { code: string; className?: strin
       <button
         type="button"
         onClick={handleCopy}
-        aria-label={copied ? "Copied" : "Copy code"}
+        aria-label={copied ? t("copied") : t("copyCode")}
         className={cn(
-          "absolute end-2 top-2 inline-flex size-7 items-center justify-center rounded-md text-muted-foreground",
-          "opacity-0 transition-opacity duration-fast ease-signature group-hover/code:opacity-100 focus-visible:opacity-100",
+          "absolute end-2 top-2 inline-flex size-8 items-center justify-center rounded-md bg-muted text-muted-foreground coarse:end-1 coarse:top-1 coarse:size-11",
+          "transition-colors duration-fast ease-signature",
           "hover:bg-background hover:text-foreground",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         )}

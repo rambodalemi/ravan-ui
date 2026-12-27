@@ -19,11 +19,12 @@ export default function InstallationPage() {
 
       <DocsSection title={t("initTitle")}>
         <p>{t("initBody")}</p>
-        <CodeBlock code={"pnpm dlx @ravan-ui/cli init"} />
+        <CodeBlock code={"pnpm dlx ravan-ui init"} />
         <p>{t("initWhatBody")}</p>
         <ul className="list-disc space-y-1 ps-5">
           <li>{t("initWhatConfig")}</li>
           <li>{t("initWhatTailwind")}</li>
+          <li>{t("initWhatPostcss")}</li>
           <li>{t("initWhatCss")}</li>
           <li>{t("initWhatUtils")}</li>
           <li>{t("initWhatDeps")}</li>
@@ -32,7 +33,7 @@ export default function InstallationPage() {
 
       <DocsSection title={t("addTitle")}>
         <p>{t("addBody")}</p>
-        <CodeBlock code={"pnpm dlx @ravan-ui/cli add button dialog toast"} />
+        <CodeBlock code={"pnpm dlx ravan-ui add button dialog toast"} />
         <p>{t("addWhatBody")}</p>
       </DocsSection>
     </article>

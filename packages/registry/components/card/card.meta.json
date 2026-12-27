@@ -1,6 +1,7 @@
 {
   "name": "card",
   "description": "A plain composable container (no Radix primitive, no built-in interactivity): Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter. Text alignment uses text-start throughout so headings and descriptions follow the ambient dir attribute with no per-locale overrides.",
+  "descriptionFa": "ظرف ساده‌ای برای گروه‌بندی محتوا با بخش‌های عنوان، توضیح، بدنه و پایین.",
   "a11y": [
     "Card renders a <div>, not a landmark or heading by itself — use CardTitle (an <h3>) inside a sensible heading hierarchy, or override the element via asChild-style composition if a different heading level is needed.",
     "If a Card is made clickable (e.g. wrapping it in a link), ensure the whole interactive region has an accessible name and a visible focus style — Card itself does not add one, since not every Card is interactive.",

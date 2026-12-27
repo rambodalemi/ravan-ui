@@ -7,8 +7,10 @@ import {
   getComponentFileContent,
   getComponentMeta,
   getRegistryIndex,
+  getTargetDir,
   resolveComponentTree,
 } from "../utils/registry.js";
+import { createImportRewriter } from "../utils/imports.js";
 import { runInstall } from "../utils/package-manager.js";
 
 export async function addCommand(names: string[], options: { cwd: string; registry?: string; yes: boolean }) {
@@ -19,15 +21,16 @@ export async function addCommand(names: string[], options: { cwd: string; regist
   const index = await getRegistryIndex(registryUrl);
   const components = await resolveComponentTree(registryUrl, index, names);
 
+  const rewriteImports = await createImportRewriter(cwd, config);
   const allDeps = new Set<string>();
   let tailwindExtend = await readTailwindExtend(cwd);
 
   for (const component of components) {
-    const targetDir = path.join(cwd, config.aliases.ui);
+    const targetDir = path.join(cwd, getTargetDir(config, component));
     await mkdir(targetDir, { recursive: true });
 
     for (const file of component.files) {
-      const content = await getComponentFileContent(registryUrl, component.name, file);
+      const content = rewriteImports(await getComponentFileContent(registryUrl, component, file), component);
       const targetPath = path.join(targetDir, file);
       if (existsSync(targetPath) && !options.yes) {
         console.log(pc.yellow(`Skipping ${file} — already exists (use --yes to overwrite).`));
@@ -37,10 +40,11 @@ export async function addCommand(names: string[], options: { cwd: string; regist
       console.log(pc.green(`+ ${path.relative(cwd, targetPath)}`));
     }
 
-    const meta = await getComponentMeta(registryUrl, component.name, component.meta);
-    tailwindExtend = mergeTailwindExtend(tailwindExtend, meta.tailwindExtend);
-
     for (const dep of component.dependencies) allDeps.add(dep);
+
+    const meta = await getComponentMeta(registryUrl, component);
+    if (!meta) continue;
+    tailwindExtend = mergeTailwindExtend(tailwindExtend, meta.tailwindExtend);
 
     if (meta.underlyingLibrary) {
       console.log(pc.yellow(`  wraps: ${meta.underlyingLibrary}`));

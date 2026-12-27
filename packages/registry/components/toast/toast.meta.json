@@ -1,16 +1,20 @@
 {
   "name": "toast",
-  "description": "An imperative notification system: low-level Radix primitives (toast.tsx), a global toast() function plus useToast() hook backed by a tiny reducer store (use-toast.ts), and a Toaster component that renders the active queue (toaster.tsx). Mount <Toaster /> once near the app root, then call toast({ title, description }) from anywhere — no provider prop-drilling required. ToastViewport uses sm:end-0 (logical) instead of sm:right-0 so the stack anchors to the correct corner under dir=\"rtl\"; ToastClose sits at end-2 top-2 for the same reason.",
+  "description": "An imperative notification system: low-level Radix primitives (toast.tsx), a global toast() function plus useToast() hook backed by a tiny reducer store (use-toast.ts), and a Toaster component that renders the active queue (toaster.tsx). Mount <Toaster /> once near the app root, then call toast({ title, description }) from anywhere. The swipe direction follows the DirectionProvider, so toasts leave through the edge they sit on. Without a provider Radix assumes ltr.",
+  "descriptionFa": "پیام کوتاه و گذرا که با تابع toast() از هر جای برنامه نمایش داده می‌شود. جهت کشیدن برای بستن از جهت صفحه پیروی می‌کند و دکمه‌ی بستن همیشه دیده می‌شود.",
   "a11y": [
     "ToastViewport is a Radix aria-live polite region (ordered, announced) so screen readers hear new toasts without stealing focus.",
-    "Swipe-to-dismiss is available on touch/pointer input via Radix's built-in gesture handling; ToastClose remains for keyboard/mouse users.",
+    "Swipe-to-dismiss works on touch and pointer input. ToastClose is always visible, so nobody depends on hover or a gesture.",
     "Each toast auto-dismisses after 5s (TOAST_REMOVE_DELAY in use-toast.ts) — keep critical/destructive messages actionable (add a ToastAction) rather than relying on users reading it in time.",
     "The dispatch flow in use-toast.ts and the open/onOpenChange wiring in toaster.tsx are what let ToastViewport's aria-live region announce and dismiss toasts correctly — changing that flow, or dropping onOpenChange, requires re-testing screen reader announcements and swipe/keyboard dismissal."
   ],
   "i18nKeys": [
     "toast.title (caller-supplied)",
     "toast.description (caller-supplied)",
-    "toast.action (caller-supplied)"
+    "toast.action (caller-supplied)",
+    "toast.close (Toaster closeLabel prop)",
+    "toast.label (Toaster label prop)",
+    "toast.viewport (Toaster viewportLabel prop)"
   ],
   "props": [
     {
@@ -18,6 +22,11 @@
       "type": "\"default\" | \"destructive\"",
       "default": "default",
       "description": "Passed in the object given to toast({...})."
+    },
+    {
+      "name": "closeLabel / label / viewportLabel",
+      "type": "string",
+      "description": "Accessible names on Toaster. Defaults are Persian."
     }
   ],
   "usage": [

@@ -1,7 +1,8 @@
 "use client";
 
 import * as React from "react";
-import * as ToastPrimitives from "@radix-ui/react-toast";
+import { useDirection } from "radix-ui/direction";
+import * as ToastPrimitives from "radix-ui/toast";
 import { cva, type VariantProps } from "class-variance-authority";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -9,17 +10,32 @@ import { cn } from "@/lib/utils";
 /** Every cva() axis below must include "default" — see CONTRIBUTING.md "Variant & size conventions". */
 type ComponentVariantAxis = Record<string, string> & { default: string };
 
-const ToastProvider = ToastPrimitives.Provider;
+/** Swipes toward the inline end edge, where ToastViewport sits, unless swipeDirection is passed. */
+function ToastProvider({
+  swipeDirection,
+  label = "اعلان",
+  ...props
+}: React.ComponentPropsWithoutRef<typeof ToastPrimitives.Provider>) {
+  const direction = useDirection();
+  return (
+    <ToastPrimitives.Provider
+      label={label}
+      swipeDirection={swipeDirection ?? (direction === "rtl" ? "left" : "right")}
+      {...props}
+    />
+  );
+}
 
 const ToastViewport = React.forwardRef<
   React.ElementRef<typeof ToastPrimitives.Viewport>,
   React.ComponentPropsWithoutRef<typeof ToastPrimitives.Viewport>
->(({ className, ...props }, ref) => (
+>(({ className, label = "اعلان‌ها ({hotkey})", ...props }, ref) => (
   <ToastPrimitives.Viewport
     ref={ref}
+    label={label}
     className={cn(
-      "fixed bottom-0 z-[100] flex max-h-screen w-full flex-col-reverse gap-2 p-4",
-      "sm:end-0 sm:top-auto sm:flex-col md:max-w-[420px]",
+      "fixed bottom-0 start-0 z-[100] flex max-h-screen w-full flex-col-reverse gap-2 p-4",
+      "sm:end-0 sm:start-auto sm:top-auto sm:flex-col md:max-w-[420px]",
       className,
     )}
     {...props}
@@ -28,7 +44,7 @@ const ToastViewport = React.forwardRef<
 ToastViewport.displayName = ToastPrimitives.Viewport.displayName;
 
 const toastVariants = cva(
-  "group pointer-events-auto relative flex w-full items-center justify-between gap-3 overflow-hidden rounded-md border p-4 pe-8 shadow-lg " +
+  "group pointer-events-auto relative flex w-full items-center justify-between gap-3 overflow-hidden rounded-md border p-4 pe-10 shadow-lg coarse:pe-12 " +
     "transition-[transform,opacity] duration-base ease-signature " +
     "data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] " +
     "data-[state=open]:animate-in data-[state=closed]:animate-out data-[swipe=end]:animate-out " +
@@ -59,8 +75,8 @@ const ToastAction = React.forwardRef<
   <ToastPrimitives.Action
     ref={ref}
     className={cn(
-      "inline-flex h-8 shrink-0 items-center justify-center rounded-md border border-input bg-transparent px-3 text-sm font-medium",
-      "transition-colors duration-fast ease-signature hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-ring",
+      "inline-flex h-8 shrink-0 items-center justify-center rounded-md border border-input bg-transparent px-3 text-sm font-medium coarse:min-h-11",
+      "transition-colors duration-fast ease-signature hover:bg-muted hover:text-foreground focus:outline-none focus:ring-2 focus:ring-ring",
       "disabled:pointer-events-none disabled:opacity-50",
       className,
     )}
@@ -71,16 +87,17 @@ ToastAction.displayName = ToastPrimitives.Action.displayName;
 
 const ToastClose = React.forwardRef<
   React.ElementRef<typeof ToastPrimitives.Close>,
-  React.ComponentPropsWithoutRef<typeof ToastPrimitives.Close>
->(({ className, ...props }, ref) => (
+  React.ComponentPropsWithoutRef<typeof ToastPrimitives.Close> & { label?: string }
+>(({ className, label = "بستن", ...props }, ref) => (
   <ToastPrimitives.Close
     ref={ref}
     className={cn(
-      "absolute end-2 top-2 rounded-md p-1 text-foreground/50 opacity-0 transition-opacity duration-fast ease-signature",
-      "hover:text-foreground focus:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring group-hover:opacity-100",
+      "absolute end-2 top-2 inline-flex size-7 items-center justify-center rounded-md text-current opacity-70 transition-opacity duration-fast ease-signature",
+      "hover:opacity-100 focus:opacity-100 focus:outline-none focus:ring-2 focus:ring-current coarse:end-0 coarse:top-0 coarse:size-11",
       className,
     )}
     toast-close=""
+    aria-label={label}
     {...props}
   >
     <X className="size-4" />

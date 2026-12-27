@@ -1,11 +1,12 @@
 export interface RegistryComponent {
   name: string;
-  type: "ui";
+  type: "ui" | "lib";
   description: string;
   files: string[];
   registryDependencies: string[];
   dependencies: string[];
-  meta: string;
+  /** Absent for `type: "lib"` entries, which are plain shared modules. */
+  meta?: string;
 }
 
 export interface RegistryIndex {
@@ -16,6 +17,7 @@ export interface RegistryIndex {
 export interface ComponentMeta {
   name: string;
   description: string;
+  descriptionFa: string;
   a11y: string[];
   i18nKeys: string[];
   usage: { title: string; code: string }[];

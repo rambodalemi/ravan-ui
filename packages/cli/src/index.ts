@@ -1,4 +1,5 @@
 import { Command } from "commander";
+import pkg from "../package.json" with { type: "json" };
 import { initCommand } from "./commands/init.js";
 import { addCommand } from "./commands/add.js";
 import { listCommand } from "./commands/list.js";
@@ -6,11 +7,11 @@ import { diffCommand } from "./commands/diff.js";
 
 const program = new Command();
 
-program.name("ravan-ui").description("Copy Ravan UI component source into your project.").version("0.1.0");
+program.name("ravan-ui").description("Copy Ravan UI component source into your project.").version(pkg.version);
 
 program
   .command("init")
-  .description("Set up ravan-ui.json, tailwind.config, global CSS, and the cn() utility.")
+  .description("Set up ravan-ui.json, tailwind.config, postcss.config, global CSS, and the cn() utility.")
   .option("-y, --yes", "skip prompts and accept defaults", false)
   .action((opts) => initCommand({ cwd: process.cwd(), yes: opts.yes }));
 

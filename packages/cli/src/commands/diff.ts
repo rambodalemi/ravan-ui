@@ -4,7 +4,8 @@ import path from "node:path";
 import { diffLines, createTwoFilesPatch } from "diff";
 import pc from "picocolors";
 import { readConfig } from "../utils/config.js";
-import { getComponentFileContent, getRegistryIndex, resolveComponentTree } from "../utils/registry.js";
+import { createImportRewriter } from "../utils/imports.js";
+import { getComponentFileContent, getRegistryIndex, getTargetDir, resolveComponentTree } from "../utils/registry.js";
 
 export async function diffCommand(
   names: string[],
@@ -18,6 +19,8 @@ export async function diffCommand(
   const targets = names.length > 0 ? names : index.components.map((c) => c.name);
   const components = await resolveComponentTree(registryUrl, index, targets);
 
+  const rewriteImports = await createImportRewriter(cwd, config);
+
   const patchDir = options.patch ? (typeof options.patch === "string" ? options.patch : ".ravan-ui-patches") : null;
   if (patchDir) await mkdir(path.join(cwd, patchDir), { recursive: true });
 
@@ -26,13 +29,14 @@ export async function diffCommand(
 
   for (const component of components) {
     for (const file of component.files) {
-      const localPath = path.join(cwd, config.aliases.ui, file);
+      const localPath = path.join(cwd, getTargetDir(config, component), file);
       if (!existsSync(localPath)) continue;
 
-      const [local, upstream] = await Promise.all([
+      const [local, original] = await Promise.all([
         readFile(localPath, "utf8"),
-        getComponentFileContent(registryUrl, component.name, file),
+        getComponentFileContent(registryUrl, component, file),
       ]);
+      const upstream = rewriteImports(original, component);
 
       if (local === upstream) continue;
 
@@ -53,7 +57,7 @@ export async function diffCommand(
         // surrounding context; `git apply --reject` applies whatever hunks don't conflict
         // with the user's own edits and writes the rest to a .rej file — a real, selective
         // merge, not just a read-only view.
-        const relativeTarget = path.join(config.aliases.ui, file).split(path.sep).join("/");
+        const relativeTarget = path.join(getTargetDir(config, component), file).split(path.sep).join("/");
         const patchText = createTwoFilesPatch(
           `a/${relativeTarget}`,
           `b/${relativeTarget}`,

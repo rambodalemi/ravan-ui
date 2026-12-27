@@ -11,8 +11,16 @@ export async function listCommand(options: { cwd: string; registry?: string }) {
   }
 
   const index = await getRegistryIndex(registryUrl);
-  console.log(pc.bold(`${index.name} registry — ${index.components.length} components\n`));
-  for (const component of index.components) {
-    console.log(`${pc.cyan(component.name.padEnd(12))} ${pc.dim(component.description)}`);
+  const components = index.components.filter((entry) => entry.type !== "lib");
+  const libs = index.components.filter((entry) => entry.type === "lib");
+  const width = Math.max(...index.components.map((entry) => entry.name.length)) + 2;
+  const print = (entry: (typeof index.components)[number]) =>
+    console.log(`${pc.cyan(entry.name.padEnd(width))} ${pc.dim(entry.description)}`);
+
+  console.log(pc.bold(`${index.name} registry: ${components.length} components\n`));
+  components.forEach(print);
+  if (libs.length > 0) {
+    console.log(pc.bold("\nShared lib (added automatically when a component needs it)\n"));
+    libs.forEach(print);
   }
 }

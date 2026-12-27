@@ -1,6 +1,7 @@
 {
   "name": "tooltip",
-  "description": "A hover/focus popover for short supplementary text, built on Radix UI Tooltip. Requires one TooltipProvider near the app root (or per-subtree). TooltipContent auto-picks its physical side (top/right/bottom/left) from available viewport space via Radix — that placement is intentionally not mirrored by text direction, only the arrow fill and slide-in direction follow whichever side Radix actually chose.",
+  "description": "A hover/focus popover for short supplementary text, built on Radix UI Tooltip. Requires one TooltipProvider near the app root (or per-subtree). TooltipContent auto-picks its physical side (top/right/bottom/left) from available viewport space via Radix, that placement is intentionally not mirrored by text direction, only the arrow fill and slide-in direction follow whichever side Radix actually chose. Content renders in a Portal, so an overflow-hidden parent cannot clip it.",
+  "descriptionFa": "توضیح کوتاهی که با بردن نشانگر یا فوکوس صفحه‌کلید روی یک عنصر دیده می‌شود.",
   "a11y": [
     "Radix Tooltip shows on both hover and keyboard focus of the trigger, and dismisses on Escape — do not wrap the trigger in a non-focusable element.",
     "Content is associated to the trigger via aria-describedby automatically; keep the content to short plain text, not interactive elements.",
@@ -23,5 +24,5 @@
     }
   ],
   "tailwindExtend": {},
-  "clientBoundary": "No \"use client\" directive in this file — @radix-ui/react-tooltip already declares it internally, so the client boundary is established there. Safe to import from a Server Component."
+  "clientBoundary": "No \"use client\" directive in this file — radix-ui/tooltip already declares it internally, so the client boundary is established there. Safe to import from a Server Component."
 }

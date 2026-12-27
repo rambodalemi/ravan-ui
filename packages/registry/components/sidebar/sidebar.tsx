@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
-import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { Slot } from "@radix-ui/react-slot";
+import * as DialogPrimitive from "radix-ui/dialog";
+import * as SlotPrimitive from "radix-ui/slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import { PanelLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -133,8 +133,19 @@ const Sidebar = React.forwardRef<
     side?: SidebarSide;
     variant?: SidebarVariant;
     collapsible?: SidebarCollapsible;
+    label?: string;
+    description?: string;
   }
->(({ side = "start", variant = "sidebar", collapsible = "offcanvas", className, children, ...props }, ref) => {
+>(({
+  side = "start",
+  variant = "sidebar",
+  collapsible = "offcanvas",
+  label = "نوار کناری",
+  description = "فهرست ناوبری",
+  className,
+  children,
+  ...props
+}, ref) => {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
   const isEnd = side === "end";
 
@@ -174,8 +185,8 @@ const Sidebar = React.forwardRef<
             style={{ "--sidebar-width": SIDEBAR_WIDTH_MOBILE } as React.CSSProperties}
             {...props}
           >
-            <DialogPrimitive.Title className="sr-only">Sidebar</DialogPrimitive.Title>
-            <DialogPrimitive.Description className="sr-only">Navigation sidebar</DialogPrimitive.Description>
+            <DialogPrimitive.Title className="sr-only">{label}</DialogPrimitive.Title>
+            <DialogPrimitive.Description className="sr-only">{description}</DialogPrimitive.Description>
             <div className="flex h-full w-full flex-col">{children}</div>
           </DialogPrimitive.Content>
         </DialogPrimitive.Portal>
@@ -230,16 +241,16 @@ Sidebar.displayName = "Sidebar";
 
 const SidebarTrigger = React.forwardRef<
   React.ElementRef<"button">,
-  React.ComponentPropsWithoutRef<"button">
->(({ className, onClick, ...props }, ref) => {
+  React.ComponentPropsWithoutRef<"button"> & { label?: string }
+>(({ className, onClick, label = "باز و بسته کردن نوار کناری", ...props }, ref) => {
   const { toggleSidebar } = useSidebar();
   return (
     <button
       ref={ref}
       type="button"
       className={cn(
-        "inline-flex size-7 items-center justify-center rounded-md text-foreground",
-        "transition-colors duration-fast ease-signature hover:bg-secondary",
+        "inline-flex size-7 items-center justify-center rounded-md text-foreground coarse:size-11",
+        "transition-colors duration-fast ease-signature hover:bg-muted",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         className,
       )}
@@ -250,7 +261,7 @@ const SidebarTrigger = React.forwardRef<
       {...props}
     >
       <PanelLeft className="size-4 rtl:-scale-x-100" />
-      <span className="sr-only">Toggle sidebar</span>
+      <span className="sr-only">{label}</span>
     </button>
   );
 });
@@ -269,14 +280,17 @@ SidebarTrigger.displayName = "SidebarTrigger";
  * `end-full` with the sign inverted, and `rtl:group-data-[side=end]:` covers
  * the case where both apply at once. See CONTRIBUTING.md's transform section.
  */
-const SidebarRail = React.forwardRef<HTMLButtonElement, React.ComponentPropsWithoutRef<"button">>(
-  ({ className, ...props }, ref) => {
+const SidebarRail = React.forwardRef<
+  HTMLButtonElement,
+  React.ComponentPropsWithoutRef<"button"> & { label?: string }
+>(
+  ({ className, label = "باز و بسته کردن نوار کناری", ...props }, ref) => {
     const { toggleSidebar } = useSidebar();
     return (
       <button
         ref={ref}
         type="button"
-        aria-label="Toggle sidebar"
+        aria-label={label}
         tabIndex={-1}
         onClick={toggleSidebar}
         className={cn(
@@ -299,7 +313,7 @@ const SidebarInset = React.forwardRef<HTMLElement, React.ComponentPropsWithoutRe
     <main
       ref={ref}
       className={cn(
-        "relative flex min-h-svh flex-1 flex-col bg-background",
+        "relative flex min-h-svh min-w-0 flex-1 flex-col bg-background",
         "peer-data-[variant=inset]:min-h-[calc(100svh-theme(spacing.4))] md:peer-data-[variant=inset]:m-2",
         "md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow",
         className,
@@ -357,12 +371,12 @@ const SidebarGroupLabel = React.forwardRef<
   HTMLDivElement,
   React.ComponentPropsWithoutRef<"div"> & { asChild?: boolean }
 >(({ className, asChild = false, ...props }, ref) => {
-  const Comp = asChild ? Slot : "div";
+  const Comp = asChild ? SlotPrimitive.Root : "div";
   return (
     <Comp
       ref={ref}
       className={cn(
-        "flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground",
+        "flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-semibold text-muted-foreground",
         "transition-[margin,opacity] duration-fast ease-signature",
         "group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0",
         className,
@@ -391,18 +405,18 @@ const SidebarMenuItem = React.forwardRef<HTMLLIElement, React.ComponentPropsWith
 SidebarMenuItem.displayName = "SidebarMenuItem";
 
 const sidebarMenuButtonVariants = cva(
-  "peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-start text-sm outline-none " +
+  "peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-start text-sm outline-none coarse:min-h-11 " +
     "transition-colors duration-fast ease-signature " +
-    "hover:bg-secondary hover:text-secondary-foreground focus-visible:ring-2 focus-visible:ring-ring " +
+    "hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring " +
     "disabled:pointer-events-none disabled:opacity-50 " +
-    "data-[active=true]:bg-secondary data-[active=true]:font-medium data-[active=true]:text-secondary-foreground " +
+    "data-[active=true]:bg-muted data-[active=true]:font-medium data-[active=true]:text-foreground " +
     "group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-2 " +
     "[&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0",
   {
     variants: {
       variant: {
         default: "",
-        outline: "border border-input bg-background shadow-sm hover:bg-secondary",
+        outline: "border border-input bg-background shadow-sm hover:bg-muted",
       } satisfies ComponentVariantAxis,
       size: {
         default: "h-8 text-sm",
@@ -423,7 +437,7 @@ const SidebarMenuButton = React.forwardRef<
       tooltip?: string;
     }
 >(({ asChild = false, isActive = false, variant, size, tooltip, className, ...props }, ref) => {
-  const Comp = asChild ? Slot : "button";
+  const Comp = asChild ? SlotPrimitive.Root : "button";
   return (
     <Comp
       ref={ref}
@@ -460,16 +474,16 @@ const SidebarMenuSubButton = React.forwardRef<
   HTMLAnchorElement,
   React.ComponentPropsWithoutRef<"a"> & { asChild?: boolean; isActive?: boolean }
 >(({ asChild = false, isActive, className, ...props }, ref) => {
-  const Comp = asChild ? Slot : "a";
+  const Comp = asChild ? SlotPrimitive.Root : "a";
   return (
     <Comp
       ref={ref}
       data-active={isActive}
       className={cn(
-        "flex h-7 min-w-0 items-center gap-2 overflow-hidden rounded-md px-2 text-sm text-muted-foreground outline-none",
+        "flex h-7 coarse:min-h-11 min-w-0 items-center gap-2 overflow-hidden rounded-md px-2 text-sm text-muted-foreground outline-none",
         "transition-colors duration-fast ease-signature",
-        "hover:bg-secondary hover:text-secondary-foreground focus-visible:ring-2 focus-visible:ring-ring",
-        "data-[active=true]:bg-secondary data-[active=true]:font-medium data-[active=true]:text-secondary-foreground",
+        "hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+        "data-[active=true]:bg-muted data-[active=true]:font-medium data-[active=true]:text-foreground",
         "group-data-[collapsible=icon]:hidden",
         className,
       )}

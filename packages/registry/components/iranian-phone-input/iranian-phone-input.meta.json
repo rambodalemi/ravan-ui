@@ -1,0 +1,57 @@
+{
+  "name": "iranian-phone-input",
+  "description": "An Iranian mobile number field. The value is E.164, such as +989121234567, or null until the number is complete. It reads 0912, 912, +98912 and 0098912 forms, with spaces or dashes, in any digit set. It covers mobile numbers only: landlines are not supported. It checks the structure, not whether an operator uses the prefix.",
+  "descriptionFa": "فیلد شماره موبایل ایران. مقدار به شکل بین‌المللی ‎+989121234567 برمی‌گردد و تا کامل شدن شماره null است. شماره را با ۰۹، ۹، ‎+۹۸ یا ۰۰۹۸ و با فاصله یا خط تیره می‌خواند. فقط برای موبایل است و تلفن ثابت را پوشش نمی‌دهد. ساختار شماره بررسی می‌شود، نه پیش‌شماره‌ی اپراتور.",
+  "a11y": [
+    "type=\"tel\" and autoComplete=\"tel\" give the phone keypad and let the browser fill a saved number, with or without +98.",
+    "A number that can no longer become valid is reported at once. An unfinished number is reported on blur.",
+    "Always pair it with a label. The placeholder is an example, not a label.",
+    "The error announcement depends on role=\"alert\" and the aria-describedby id. Do not remove them without re-testing keyboard navigation and screen reader behavior."
+  ],
+  "i18nKeys": [
+    "phone.incomplete, phone.invalid (messages prop)"
+  ],
+  "props": [
+    {
+      "name": "value / defaultValue",
+      "type": "string | null",
+      "description": "E.164."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string | null) => void"
+    },
+    {
+      "name": "onPartialChange",
+      "type": "({ partial, e164, isValid, isPossible }) => void",
+      "description": "Called on every edit, also while the number is unfinished."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Adds a hidden input that submits the E.164 number."
+    },
+    {
+      "name": "locale",
+      "type": "\"fa\" | \"en\"",
+      "default": "fa",
+      "description": "Language of the digits, texts and layout direction."
+    },
+    {
+      "name": "messages",
+      "type": "{ incomplete?: string; invalid?: string }",
+      "description": "Overrides the error texts."
+    }
+  ],
+  "usage": [
+    {
+      "title": "Basic",
+      "code": "<label htmlFor=\"mobile\">شماره موبایل</label>\n<IranianPhoneInput id=\"mobile\" name=\"mobile\" required />"
+    },
+    {
+      "title": "React Hook Form",
+      "code": "<Controller\n  control={control}\n  name=\"mobile\"\n  render={({ field: { onChange, ...field }, fieldState }) => (\n    <IranianPhoneInput {...field} onValueChange={onChange} aria-invalid={fieldState.invalid || undefined} />\n  )}\n/>"
+    }
+  ],
+  "clientBoundary": "Has its own \"use client\": it keeps the text being edited in React state and restores the caret in a layout effect."
+}

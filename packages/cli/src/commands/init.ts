@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import prompts from "prompts";
@@ -8,6 +8,16 @@ import { runInstall } from "../utils/package-manager.js";
 import type { RavanConfig } from "../types.js";
 
 const DEFAULT_REGISTRY_URL = "https://raw.githubusercontent.com/rambodalemi/ravan-ui/main/packages/registry/registry.json";
+
+const POSTCSS_CONFIG = `const config = {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+};
+
+export default config;
+`;
 
 const TAILWIND_CONFIG_TEMPLATE = (cssPath: string) => `import type { Config } from "tailwindcss";
 import ravanPreset from "@ravan-ui/tokens/preset";
@@ -92,6 +102,16 @@ export async function initCommand(options: { cwd: string; yes: boolean }) {
     );
   }
 
+  const postcssConfig = (await readdir(cwd)).find((file) => /^(postcss\.config\.\w+|\.postcssrc(\.\w+)?)$/.test(file));
+  if (postcssConfig) {
+    console.log(
+      pc.yellow(`${postcssConfig} already exists. Make sure its plugins are tailwindcss and autoprefixer.`),
+    );
+  } else {
+    await writeFile(path.join(cwd, "postcss.config.mjs"), POSTCSS_CONFIG, "utf8");
+    console.log(pc.green("Created postcss.config.mjs"));
+  }
+
   const cssFullPath = path.join(cwd, config.tailwind.css);
   const cssImportLine = `@import "@ravan-ui/tokens/src/tokens.css";\n@tailwind base;\n@tailwind components;\n@tailwind utilities;\n`;
   if (!existsSync(cssFullPath)) {
@@ -115,8 +135,9 @@ export async function initCommand(options: { cwd: string; yes: boolean }) {
     console.log(pc.green(`Created ${config.aliases.utils}.ts`));
   }
 
-  console.log(pc.bold("\nInstalling base dependencies (@ravan-ui/tokens, tailwindcss 3, clsx, tailwind-merge)..."));
-  await runInstall(cwd, ["@ravan-ui/tokens", "tailwindcss@^3.4.0", "clsx", "tailwind-merge"]);
+  const dependencies = ["@ravan-ui/tokens", "tailwindcss@3", "postcss", "autoprefixer", "clsx", "tailwind-merge@2"];
+  console.log(pc.bold(`\nInstalling base dependencies (${dependencies.join(", ")})...`));
+  await runInstall(cwd, dependencies);
 
   console.log(pc.bold(pc.green("\nravan-ui initialized.")) + " Run " + pc.cyan("ravan-ui add <component>") + " next.");
 }

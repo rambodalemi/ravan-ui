@@ -79,8 +79,10 @@ Every class in every component must use Tailwind's logical CSS properties:
 pnpm run check:rtl
 ```
 
-This is also enforced in CI (see `.github/workflows/ci.yml`) and will fail
-the build if a physical class slips in. Known, audited exceptions:
+It scans `packages/registry/components` and `apps/docs/src`, and also flags
+prefixed (`sm:ml-2`), negative (`-ml-2`) and bare (`border-l`, `rounded-r`)
+classes. CI runs it (see `.github/workflows/ci.yml`) and fails the build if a
+physical class slips in. Known, audited exceptions:
 
 - `data-[side=left]`/`data-[side=right]` selectors matching Radix's own
   `data-side` attribute (Popper-computed, always physical — not a text
@@ -90,18 +92,56 @@ the build if a physical class slips in. Known, audited exceptions:
   they must always be paired with an explicit `rtl:` override that swaps the
   direction. See Sidebar's off-canvas panel for the pattern.
 
-**Any `translate-x-*` you add needs the same treatment as Dialog's centering
-transform.** `transform` is never direction-aware on its own, even when the
+**Any `translate-x-*` you add needs a separate look at LTR and RTL.** `transform` is never direction-aware on its own, even when the
 element's *position* is set with logical properties. If a logical
 `start-*`/`end-*` box needs a translate to center or offset itself, work out
-the LTR and RTL cases separately (see `dialog.tsx`'s `DialogContent` and
-`sidebar.tsx`'s `SidebarRail` for two worked examples with different
-positioning values) — do not assume a single `-translate-x-1/2` is
-universally safe. This exact class of bug was found and fixed twice in this
-registry (Dialog's centering transform, and later `SidebarRail`'s, found
-during this same audit) — it's easy to miss, and grep only catches a
-physical class *name*, never a translate with the wrong sign, so reason
-through it by hand every time.
+the LTR and RTL cases separately (see `sidebar.tsx`'s `SidebarRail`) and do
+not assume a single `-translate-x-1/2` is universally safe. Better still,
+avoid the transform: `dialog.tsx` centers with `inset-0` and auto margins,
+which needs no override and leaves `transform` free for the open animation.
+The check only catches a physical class *name*, never a translate with the
+wrong sign, so reason through it by hand every time.
+
+## Persian input and text (required)
+
+- Persian is the default. Every built-in text is a prop with a Persian
+  default, and components with several texts take `locale` (`"fa"` or `"en"`)
+  plus a `labels` or `messages` override.
+- Values handed to the consumer are canonical: Latin digits, a number, E.164
+  or an ISO date. Persian digits are for display only. A `name` prop submits
+  the canonical value through a hidden input.
+- Accept Persian, Arabic and Latin digits, typed or pasted. Never use
+  `type="number"`, which rejects the first two.
+- No letter-spacing and no `uppercase` on text that can be Persian.
+  Letter-spacing breaks the joins between letters.
+- Use `tabular-nums` wherever numbers are compared or edited.
+- Do not show an error while the text can still become valid.
+- Never drop a decimal sign, a minus sign or a comma that is not valid grouping
+  and keep the digits after it. Read edits with `readNumberEdit`. Keep the
+  text visible, emit `null`, show the error and block form submission.
+
+## Shared helpers: the one import exception
+
+Components stay copy-paste-independent, with one exception:
+`packages/registry/lib/persian.ts`. It holds digit, number, text, mobile and
+toman helpers that must behave the same everywhere. It is a registry entry
+with `type: "lib"`, so `ravan-ui add` copies it next to the project's utils
+file. A component that uses it imports `@/lib/persian` and lists `"persian"`
+in `registryDependencies`.
+
+Keep that file pure: no React, no dependencies, no DOM. Add a test in
+`packages/registry/tests` for every change to it. Do not add a second lib file
+to avoid a few repeated lines.
+
+## Tests
+
+```bash
+pnpm test
+```
+
+Vitest runs `packages/registry/tests` and `packages/cli/tests`. Cover parsing, formatting and value
+logic there. Look at layout, focus and motion in a browser, in Persian and
+English, light and dark, at 375px and 1280px.
 
 ## Accessibility (required)
 
@@ -132,7 +172,8 @@ through it by hand every time.
 
 ## Complex components (table, date picker, charts, etc.)
 
-None exist in the registry yet, but when one is added:
+`data-table`, `jalali-date-picker` and `otp-input` are the current examples.
+For every component like them:
 
 - `meta.json` **must** name the underlying library it wraps (e.g.
   `@tanstack/react-table`, a specific charting library) as a top-level
@@ -148,17 +189,22 @@ None exist in the registry yet, but when one is added:
 
 ## Registry metadata (`registry.json` + `*.meta.json`)
 
-- Add the component to `packages/registry/registry.json` with accurate
+- Add the component to `packages/registry/registry.json` with `type: "ui"` and accurate
   `dependencies` (npm packages) and `registryDependencies` (other components
   in this registry it imports — should be rare, see below).
-- Every component gets its own `*.meta.json`: `description`, `a11y`,
+- Every component gets its own `*.meta.json`: `description`,
+  `descriptionFa` (Persian, shown on the Persian docs), `a11y`,
   `i18nKeys`, `usage` (at least one example), `clientBoundary`, and `props`
   where relevant. This file is what both the docs site and AI coding agents
   read — treat it as the component's real documentation, not boilerplate.
+- Import Radix from `radix-ui/<primitive>` and list `radix-ui@^1.10.1`, never a
+  separate `@radix-ui/react-*` package. Separate packages can bring two copies
+  of the direction context, and then `dir="rtl"` is lost.
 - Components should not import each other's `.tsx` files. Each one must
   remain copy-paste-independent (the one exception is a component's own
   multi-file set, like `toast.tsx` + `use-toast.ts` + `toaster.tsx`, which
-  are always copied together).
+  are always copied together). `lib/persian.ts` is the only shared module,
+  see "Shared helpers" above.
 
 ## Removing a component from the docs without deleting it
 

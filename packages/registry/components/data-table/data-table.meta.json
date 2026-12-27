@@ -1,0 +1,131 @@
+{
+  "name": "data-table",
+  "description": "A table with sorting, search, pagination, row selection, column visibility, sticky columns, and loading, empty and error states. Persian text sorts in alphabetical order, and search ignores Arabic letter forms and digit sets. You still supply the column definitions, cell rendering and data. For server data set manual, pass one page with rowCount, and fetch when onSortingChange, onPaginationChange or onFilterChange runs. Not included: virtualization, column resizing, multi-column sorting, row expansion and editing.",
+  "descriptionFa": "جدول داده با مرتب‌سازی، جستجو، صفحه‌بندی، انتخاب ردیف، نمایش و پنهان کردن ستون و ستون ثابت. متن فارسی به ترتیب الفبا مرتب می‌شود و جستجوی «علي» همان «علی» را پیدا می‌کند. تعریف ستون‌ها و گرفتن داده با شماست. مجازی‌سازی ردیف‌ها و تغییر عرض ستون ندارد.",
+  "underlyingLibrary": "@tanstack/react-table 9 and Radix Popover",
+  "a11y": [
+    "It renders a real table. Sorted headers set aria-sort, and every sort control is a button.",
+    "The scroll container is a focusable region with the label prop as its name, so keyboard users can scroll it.",
+    "The row range and the number of selected rows are in a role=\"status\" element and are announced after a change.",
+    "Row checkboxes share one name. Use a first column that identifies the row.",
+    "Navigation depends on the native table, th scope and aria-sort. Do not change the elements to divs without re-testing keyboard navigation and screen reader behavior."
+  ],
+  "i18nKeys": [
+    "table.* (labels prop, Persian defaults, English with locale=\"en\")"
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Required. Names the table."
+    },
+    {
+      "name": "columns",
+      "type": "DataTableColumns<T>",
+      "description": "Build them with createDataTableColumns<T>(). meta accepts label, numeric and filterText."
+    },
+    {
+      "name": "data",
+      "type": "T[]"
+    },
+    {
+      "name": "getRowId",
+      "type": "(row: T) => string",
+      "description": "Required. Keeps selection stable across pages."
+    },
+    {
+      "name": "sorting / defaultSorting / onSortingChange",
+      "type": "{ id: string; desc: boolean }[]"
+    },
+    {
+      "name": "pagination / onPaginationChange",
+      "type": "{ pageIndex: number; pageSize: number }"
+    },
+    {
+      "name": "defaultPageSize",
+      "type": "number",
+      "default": "10"
+    },
+    {
+      "name": "pageSizes",
+      "type": "number[]",
+      "default": "[10, 20, 50]"
+    },
+    {
+      "name": "filter / onFilterChange",
+      "type": "string"
+    },
+    {
+      "name": "manual",
+      "type": "boolean",
+      "default": "false",
+      "description": "The server sorts, filters and pages. Needs rowCount."
+    },
+    {
+      "name": "rowCount",
+      "type": "number"
+    },
+    {
+      "name": "selectable",
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "selectedIds / onSelectedIdsChange",
+      "type": "string[]"
+    },
+    {
+      "name": "defaultHiddenColumns",
+      "type": "string[]"
+    },
+    {
+      "name": "stickyColumns",
+      "type": "{ start?: string[]; end?: string[] }",
+      "description": "Give each sticky column a size."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "error",
+      "type": "ReactNode",
+      "description": "true shows the default message."
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void"
+    },
+    {
+      "name": "empty",
+      "type": "ReactNode"
+    },
+    {
+      "name": "toolbar",
+      "type": "ReactNode"
+    },
+    {
+      "name": "locale",
+      "type": "\"fa\" | \"en\"",
+      "default": "fa",
+      "description": "Language of the digits, texts and layout direction."
+    },
+    {
+      "name": "labels",
+      "type": "Partial<DataTableLabels>",
+      "description": "Overrides any text."
+    }
+  ],
+  "usage": [
+    {
+      "title": "Basic",
+      "code": "const helper = createDataTableColumns<Order>();\nconst columns = helper.columns([\n  helper.accessor(\"customer\", { header: \"مشتری\", size: 160 }),\n  helper.accessor(\"amount\", { header: \"مبلغ (تومان)\", meta: { numeric: true } }),\n]);\n\n<DataTable\n  label=\"سفارش‌ها\"\n  columns={columns}\n  data={orders}\n  getRowId={(order) => order.id}\n  stickyColumns={{ start: [\"customer\"] }}\n/>"
+    },
+    {
+      "title": "Server data",
+      "code": "<DataTable\n  label=\"سفارش‌ها\"\n  columns={columns}\n  data={page.rows}\n  rowCount={page.total}\n  getRowId={(order) => order.id}\n  manual\n  sorting={sorting}\n  onSortingChange={setSorting}\n  pagination={pagination}\n  onPaginationChange={setPagination}\n  filter={filter}\n  onFilterChange={setFilter}\n  loading={isLoading}\n  error={isError}\n  onRetry={refetch}\n/>"
+    }
+  ],
+  "clientBoundary": "Has its own \"use client\": the table state, menus and column functions need the browser. Define columns in a Client Component, because functions cannot cross from a Server Component."
+}

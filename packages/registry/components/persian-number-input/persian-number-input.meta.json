@@ -1,0 +1,82 @@
+{
+  "name": "persian-number-input",
+  "description": "A number field that accepts Persian, Arabic and Latin digits, decimals and negatives, with optional grouping and stepper buttons. The value is a number or null. Unfinished text such as \"-\" or \"۱٫\" stays editable. \"/\" and a typed comma also work as the decimal sign. Pasted commas count as grouping only when they group digits by three. A number with too many decimals or misplaced commas stays visible with an error, the value becomes null and the form cannot be submitted until it is corrected. Arrow keys step, scrolling never changes the value, and digits a JavaScript number cannot hold exactly are refused.",
+  "descriptionFa": "فیلد عدد که رقم فارسی، عربی و لاتین، اعشار و عدد منفی را می‌پذیرد. مقدار عدد یا null است. متن ناتمام مثل «۱٫» هنگام تایپ دست نمی‌خورد و «/» و ویرگولی که تایپ شود هم ممیز حساب می‌شود. ویرگول در متن چسبانده‌شده فقط وقتی جداکننده‌ی هزارگان است که رقم‌ها را سه‌تا‌سه‌تا جدا کند. عددی که اعشارش بیش از حد مجاز یا ویرگولش نابه‌جاست با پیام خطا می‌ماند، مقدار null می‌شود و فرم تا اصلاح آن ارسال نمی‌شود. کلیدهای بالا و پایین عدد را تغییر می‌دهند و پیمایش صفحه مقدار را عوض نمی‌کند.",
+  "a11y": [
+    "role=\"spinbutton\" with aria-valuenow, aria-valuemin, aria-valuemax and an aria-valuetext in the chosen language.",
+    "ArrowUp and ArrowDown change the value by step, Page Up and Page Down by ten steps.",
+    "Stepper buttons have Persian names but stay out of the tab order, because the arrow keys do the same.",
+    "Reading the value depends on role=\"spinbutton\" and aria-valuetext. Do not switch to type=\"number\", which rejects Persian digits, without re-testing keyboard navigation and screen reader behavior."
+  ],
+  "i18nKeys": [
+    "numberInput.* (labels prop, Persian defaults, English with locale=\"en\")"
+  ],
+  "props": [
+    {
+      "name": "value / defaultValue",
+      "type": "number | null"
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: number | null) => void"
+    },
+    {
+      "name": "min / max",
+      "type": "number",
+      "description": "Limits for stepping. Typed values are checked on blur."
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "default": "1"
+    },
+    {
+      "name": "maxDecimals",
+      "type": "number",
+      "default": "Infinity",
+      "description": "Use 0 for whole numbers."
+    },
+    {
+      "name": "grouping",
+      "type": "boolean",
+      "default": "true"
+    },
+    {
+      "name": "showSteppers",
+      "type": "boolean",
+      "default": "false"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Adds a hidden input that submits the number in Latin digits."
+    },
+    {
+      "name": "locale",
+      "type": "\"fa\" | \"en\"",
+      "default": "fa",
+      "description": "Language of the digits, texts and layout direction."
+    },
+    {
+      "name": "labels",
+      "type": "Partial<PersianNumberInputLabels>",
+      "description": "Overrides any text."
+    },
+    {
+      "name": "formatValueText",
+      "type": "(value: number) => string",
+      "description": "Text for screen readers, for example with a unit."
+    }
+  ],
+  "usage": [
+    {
+      "title": "Basic",
+      "code": "<label htmlFor=\"weight\">وزن (کیلوگرم)</label>\n<PersianNumberInput id=\"weight\" name=\"weight\" min={0} step={0.5} maxDecimals={2} />"
+    },
+    {
+      "title": "React Hook Form",
+      "code": "<Controller\n  control={control}\n  name=\"weight\"\n  render={({ field: { onChange, ...field }, fieldState }) => (\n    <PersianNumberInput {...field} onValueChange={onChange} aria-invalid={fieldState.invalid || undefined} />\n  )}\n/>"
+    }
+  ],
+  "clientBoundary": "Has its own \"use client\": it keeps the text being edited in React state and restores the caret in a layout effect."
+}

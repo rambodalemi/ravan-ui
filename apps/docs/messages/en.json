@@ -2,42 +2,81 @@
   "nav": {
     "home": "Home",
     "docs": "Docs",
-    "github": "GitHub"
+    "github": "GitHub",
+    "toggleSidebar": "Toggle sidebar",
+    "sidebarDescription": "List of documentation pages"
   },
   "home": {
-    "kicker": "Open-source component system",
-    "title": "Ravan UI",
-    "subtitle": "A React component system with first-class RTL and Persian support, AI-native metadata for coding agents, and a confident navy-and-teal visual identity — not another neutral default.",
+    "title": "Persian forms that just work",
+    "subtitle": "Ravan UI is an open-source set of React components designed for Persian first, and for English too. The source is copied into your project, so you own it.",
     "cta": "Read the docs",
-    "pillars": {
-      "rtl": {
-        "title": "RTL from the ground up",
-        "body": "Every component uses logical CSS properties, so flipping dir=\"rtl\" mirrors the whole system correctly with zero per-component overrides."
+    "components": "See the components",
+    "form": {
+      "title": "Send a parcel",
+      "lead": "Try the form. It accepts Persian and Latin digits.",
+      "recipient": "Recipient name",
+      "recipientPlaceholder": "For example Parisa Rezaei",
+      "mobile": "Recipient mobile number",
+      "date": "Delivery date",
+      "weight": "Weight (kg)",
+      "value": "Declared value",
+      "submit": "Send parcel",
+      "resultTitle": "What the server receives",
+      "resultEmpty": "Submit the form to see the clean, standard values here."
+    },
+    "reasonsTitle": "What it gets right",
+    "reasons": {
+      "value": {
+        "title": "Persian on screen, standard values underneath",
+        "body": "People see ⁧۱٬۲۵۰٬۰۰۰ تومان⁩ and ⁧۶ دی ۱۴۰۵⁩. The server gets 1250000 and ⁦2026‑12‑27⁩."
       },
-      "ai": {
-        "title": "AI-native metadata",
-        "body": "Every component ships a structured JSON file with usage examples, a11y notes, and i18n keys that coding agents can read directly."
+      "direction": {
+        "title": "Real right-to-left",
+        "body": "Layout, arrow keys and swipes follow the page direction. Numbers and code stay left to right."
       },
-      "identity": {
-        "title": "An authored look",
-        "body": "Navy, deep teal, and a bright cyan accent, sharp corners, and one signature motion curve — recognizable at a glance, not a neutral default."
+      "ownership": {
+        "title": "You own the code",
+        "body": "The add command puts the source in your project, and diff shows later changes as a patch."
+      },
+      "agents": {
+        "title": "Readable for coding agents",
+        "body": "Every component has a JSON file with examples, accessibility notes and a list of props."
       }
     }
   },
   "components": {
     "title": "Components",
-    "subtitle": "Core primitives, each with full RTL support, Radix-based accessibility, and machine-readable metadata.",
+    "subtitle": "Core primitives and Iranian form fields, with full RTL support, Radix-based accessibility, and machine-readable metadata.",
     "install": "Installation",
     "installCliTitle": "CLI",
     "installCliBody": "Add the component with the ravan-ui CLI.",
     "installManualTitle": "Manual",
     "installManualDepsBody": "Install the dependencies:",
-    "installManualCopyBody": "Copy the source into src/components/ui:",
+    "installManualCopyBody": "Copy the source into these paths:",
     "usage": "Usage",
     "a11y": "Accessibility notes",
     "i18n": "i18n keys",
     "clientBoundary": "Client boundary",
-    "underlyingLibrary": "Wraps"
+    "underlyingLibrary": "Wraps",
+    "props": "Props",
+    "names": {
+      "button": "Button",
+      "input": "Input",
+      "select": "Select",
+      "dialog": "Dialog",
+      "tooltip": "Tooltip",
+      "card": "Card",
+      "tabs": "Tabs",
+      "toast": "Toast",
+      "sidebar": "Sidebar",
+      "direction": "Direction",
+      "jalali-date-picker": "Jalali date picker",
+      "toman-input": "Toman input",
+      "persian-number-input": "Persian number input",
+      "otp-input": "OTP input",
+      "iranian-phone-input": "Iranian phone input",
+      "data-table": "Data table"
+    }
   },
   "docs": {
     "nav": {
@@ -66,19 +105,20 @@
       "lead": "Ravan UI ships as source you copy into your project with the ravan-ui CLI, not as an installable npm package of pre-built components.",
       "requirementsTitle": "Requirements",
       "requirementNode": "Node.js 18 or later",
-      "requirementTailwind": "Tailwind CSS 3.4 or later (for the size-* utilities and tailwindcss-animate)",
+      "requirementTailwind": "Tailwind CSS 3.4. Version 4 is not supported",
       "requirementAlias": "A React/Next.js project with a \"@/*\" path alias pointing at your src directory",
       "initTitle": "1. Initialize your project",
       "initBody": "Run init once per project to wire up the design tokens, Tailwind config, and the cn() utility.",
       "initWhatBody": "This creates:",
       "initWhatConfig": "ravan-ui.json — your component paths and registry URL",
       "initWhatTailwind": "tailwind.config.ts — extends the Ravan UI preset",
+      "initWhatPostcss": "postcss.config.mjs with tailwindcss and autoprefixer, unless you already have a PostCSS config",
       "initWhatCss": "A global stylesheet importing the token CSS",
       "initWhatUtils": "src/lib/utils.ts — the cn() class-merging helper",
-      "initWhatDeps": "@ravan-ui/tokens, tailwindcss, clsx, and tailwind-merge as dependencies",
+      "initWhatDeps": "@ravan-ui/tokens, tailwindcss 3, postcss, autoprefixer, clsx, and tailwind-merge as dependencies",
       "addTitle": "2. Add components",
       "addBody": "Add one or more components by name. Each component's own npm dependencies (Radix primitives, class-variance-authority, etc.) are installed automatically.",
-      "addWhatBody": "Component source lands in src/components/ui — it's your code from that point on."
+      "addWhatBody": "Component source lands in src/components/ui, with imports pointed at your configured paths — it's your code from that point on."
     },
     "rtl": {
       "title": "RTL & Internationalization",
@@ -86,19 +126,21 @@
       "logicalTitle": "Logical properties, not left/right",
       "logicalBody": "Every component uses Tailwind's logical CSS properties — ms-/me- for margin, ps-/pe- for padding, text-start/text-end for alignment — instead of physical left/right. These flip automatically with the dir attribute.",
       "fontTitle": "Locale-aware fonts",
-      "fontBody": "The token layer defines a --font-fa stack (Yekan Bakh, Vazirmatn, and system fallbacks). Under dir=\"rtl\" or lang=\"fa\", every semantic font role — sans, display, and mono — resolves through it, so Persian text never silently falls back to an unstyled system font.",
+      "fontBody": "The token layer defines a --font-fa stack that starts with Vazirmatn. Under dir=\"rtl\" or lang=\"fa\", the sans and display roles resolve through it, and line heights grow to fit Persian letters. The mono role does not change, because code is always Latin and left to right.",
       "transformsTitle": "Watch out for transforms",
-      "transformsBody": "CSS transforms like translate-x are physical, not logical — logical positioning alone won't flip them. Dialog's centering transform needs an explicit rtl: override to stay centered under dir=\"rtl\".",
+      "transformsBody": "CSS transforms like translate-x are physical, not logical, and logical positioning does not flip them. Avoid them for layout where you can. Dialog centers with inset-0 and auto margins, so it needs no rtl: override.",
       "nextIntlTitle": "Wiring dir from your locale",
-      "nextIntlBody": "In the docs app, the root layout derives dir from the active locale and sets it on the <html> element alongside next-intl's routing."
+      "nextIntlBody": "In the docs app, the root layout derives dir from the active locale and sets it on the html element alongside next-intl's routing.",
+      "directionTitle": "Tell Radix the direction too",
+      "directionBody": "Radix does not read the dir attribute of the page and assumes ltr. Wrap the app in DirectionProvider once, so arrow keys and swipes follow the page."
     },
     "theming": {
       "title": "Theming",
       "lead": "Every color, radius, and motion value is a CSS custom property — themeable without touching component source.",
       "tokensTitle": "Design tokens",
-      "tokensBody": "Colors are raw HSL triplets so Tailwind can apply alpha via hsl(var(--x) / <alpha-value>). Radius and motion are plain CSS values.",
+      "tokensBody": "Colors are raw HSL triplets so Tailwind can apply alpha via hsl(var(--x) / '<alpha-value>'). Radius and motion are plain CSS values.",
       "darkModeTitle": "Light and dark themes",
-      "darkModeBody": "Dark mode is a class strategy: adding \"dark\" to the <html> element swaps every token to its dark-mode value, defined once in tokens.css.",
+      "darkModeBody": "Dark mode is a class strategy: adding \"dark\" to the html element swaps every token to its dark-mode value, defined once in tokens.css.",
       "motionTitle": "The signature motion system",
       "motionBody": "One deceleration curve (ease-signature) and one anticipate-snap curve (ease-signature-in), paired with a three-step duration scale (fast/base/slow), applied consistently across every interactive component.",
       "overrideTitle": "Overriding tokens",
@@ -138,7 +180,8 @@
       "title": "Delete this item?",
       "description": "This action cannot be undone. The item will be permanently removed.",
       "cancel": "Cancel",
-      "confirm": "Delete"
+      "confirm": "Delete",
+      "close": "Close"
     },
     "tooltip": {
       "trigger": "Hover me",
@@ -159,13 +202,78 @@
     "toast": {
       "trigger": "Show toast",
       "title": "Changes saved",
-      "description": "Your changes have been saved successfully."
+      "description": "Your changes have been saved successfully.",
+      "close": "Close",
+      "label": "Notification",
+      "viewport": "Notifications ({hotkey})"
     },
     "sidebar": {
       "groupLabel": "Navigation",
       "itemOne": "Overview",
       "itemTwo": "Settings",
       "content": "Main content area"
+    },
+    "stored": "Stored value",
+    "jalaliDatePicker": {
+      "single": "Delivery date",
+      "range": "Stay",
+      "hint": "Fridays and past days cannot be selected."
+    },
+    "tomanInput": {
+      "label": "Order amount",
+      "hint": "Between 50,000 and 500,000,000 toman",
+      "rial": "Rial amount for the payment gateway"
+    },
+    "numberInput": {
+      "weight": "Parcel weight (kg)",
+      "people": "Travellers",
+      "temperature": "Storage temperature (°C)"
+    },
+    "otpInput": {
+      "label": "Verification code",
+      "hint": "We sent a six-digit code to {mobile}. In this example the right code is {code}.",
+      "error": "The code is incorrect. Try again.",
+      "success": "Your number is verified.",
+      "countdown": "Send again in {time}",
+      "resend": "Send the code again"
+    },
+    "phoneInput": {
+      "label": "Mobile number",
+      "partial": "Digits so far"
+    },
+    "dataTable": {
+      "label": "Orders",
+      "number": "Order",
+      "customer": "Customer",
+      "city": "City",
+      "date": "Placed on",
+      "amount": "Amount (toman)",
+      "status": "Status",
+      "statuses": {
+        "paid": "Paid",
+        "pending": "Awaiting payment",
+        "returned": "Returned"
+      },
+      "state": "State",
+      "states": {
+        "data": "Data",
+        "loading": "Loading",
+        "empty": "Empty",
+        "error": "Error"
+      }
+    },
+    "direction": {
+      "body": "Move between the tabs with the left and right arrow keys. Focus moves the way the page reads.",
+      "tabs": {
+        "one": "Today",
+        "two": "This week",
+        "three": "This month"
+      }
     }
+  },
+  "common": {
+    "toggleTheme": "Toggle theme",
+    "copyCode": "Copy code",
+    "copied": "Copied"
   }
 }

@@ -1,17 +1,25 @@
 {
   "name": "dialog",
-  "description": "A modal dialog built on Radix UI Dialog: Dialog, DialogTrigger, DialogContent (renders its own Portal + Overlay), DialogHeader, DialogFooter, DialogTitle, DialogDescription, DialogClose. Content is centered with CSS logical inset (start-1/2) plus an rtl: transform override so the -50%/-50% centering transform is mirrored correctly under dir=\"rtl\" (transforms are physical and don't auto-flip with logical properties). The built-in close button sits at end-4 top-4, so it lands top-left in RTL and top-right in LTR automatically.",
+  "description": "A modal dialog built on Radix UI Dialog: Dialog, DialogTrigger, DialogContent (renders its own Portal and Overlay), DialogHeader, DialogFooter, DialogTitle, DialogDescription, DialogClose. Content is centered with inset-0 and auto margins, not a transform, so centering does not depend on direction. It keeps a 1rem margin from the viewport and scrolls inside when the content is tall. The built-in close button uses logical offsets.",
+  "descriptionFa": "پنجره‌ی گفتگو با عنوان، توضیح و دکمه‌های پایانی. در صفحه‌های کوچک از لبه فاصله می‌گیرد و اگر محتوا بلند باشد درون خودش پیمایش می‌شود.",
   "a11y": [
     "Radix Dialog traps focus inside DialogContent while open, restores focus to the trigger on close, and closes on Escape.",
     "DialogTitle is required for every dialog — Radix wires it to aria-labelledby automatically. Use DialogDescription (wired to aria-describedby) for supporting text, or pass aria-describedby={undefined} deliberately if there truly is none.",
     "The overlay uses bg-foreground/40 for sufficient contrast behind content in both themes; do not drop it, it also captures outside-click-to-close.",
-    "The close button includes a visually-hidden \"Close\" label — replace it with a translated string via i18n rather than deleting it.",
+    "The close button has a visually hidden label, \"بستن\" by default. Pass closeLabel to DialogContent for other languages.",
     "DialogContent's focus trap depends on Radix managing every focusable descendant inside it — do not render interactive controls for this dialog outside DialogContent (e.g. via a sibling portal), and re-test Tab-cycling, Escape, and focus-return after any structural change here."
   ],
   "i18nKeys": [
-    "dialog.close"
+    "dialog.close (DialogContent closeLabel prop)"
   ],
-  "props": [],
+  "props": [
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "default": "بستن",
+      "description": "Accessible name of the built-in close button (on DialogContent)."
+    }
+  ],
   "usage": [
     {
       "title": "Basic",
@@ -19,5 +27,5 @@
     }
   ],
   "tailwindExtend": {},
-  "clientBoundary": "No \"use client\" directive in this file — @radix-ui/react-dialog already declares it internally, so the client boundary is established there. Safe to import from a Server Component."
+  "clientBoundary": "No \"use client\" directive in this file — radix-ui/dialog already declares it internally, so the client boundary is established there. Safe to import from a Server Component."
 }
